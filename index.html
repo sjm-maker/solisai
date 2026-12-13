@@ -66,6 +66,24 @@
 </head>
 <body class="min-h-screen flex flex-col bg-zinc-950 text-zinc-100 selection:bg-amber-400/30">
 
+  <!-- First-Instance Master Passcode Gate -->
+  <div id="lockScreen" class="hidden fixed inset-0 z-[60] bg-zinc-950 flex items-center justify-center p-4">
+    <div class="w-full max-w-xs rounded-2xl bg-zinc-900 border border-zinc-800 p-6 space-y-5 shadow-2xl text-center">
+      <div class="w-12 h-12 mx-auto rounded-2xl bg-zinc-100 text-zinc-950 flex items-center justify-center font-extrabold text-lg">சொ</div>
+      <div class="space-y-1">
+        <h2 class="font-bold text-lg text-zinc-100">SOL Studio</h2>
+        <p class="text-xs text-zinc-400">Enter master passcode to unlock this device</p>
+      </div>
+      <form id="lockForm" class="space-y-3">
+        <input id="passcodeInput" type="password" inputmode="numeric" autocomplete="off" placeholder="••••••••" class="w-full rounded-xl bg-zinc-950 border border-zinc-800 focus:border-amber-400/70 focus:outline-none px-4 py-3 text-center text-lg tracking-[0.35em] font-mono text-zinc-100 placeholder-zinc-600" />
+        <p id="lockError" class="hidden text-xs text-red-400 font-medium">Incorrect passcode. Try again.</p>
+        <button type="submit" class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-[0.99] text-zinc-950 font-bold text-sm transition">
+          Unlock Studio
+        </button>
+      </form>
+    </div>
+  </div>
+
   <!-- Top Header -->
   <header class="sticky top-0 z-30 border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
@@ -219,9 +237,27 @@
               <input id="wpmSlider" type="range" min="60" max="240" step="5" value="125" class="w-full" />
             </div>
 
+            <div class="grid grid-cols-2 gap-2.5">
+              <label class="rounded-xl bg-zinc-950 border border-zinc-800 p-2.5 flex flex-col gap-1">
+                <span class="text-[11px] text-zinc-300 font-medium">Hold Each Line (sec)</span>
+                <div class="flex items-center gap-1.5">
+                  <input id="lineHoldInput" type="number" min="0" max="60" step="0.5" value="1.5" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-2 py-1 text-xs font-mono text-zinc-100 focus:border-amber-400/70 focus:outline-none" />
+                  <span class="text-[11px] font-mono text-zinc-400">s</span>
+                </div>
+              </label>
+
+              <label class="rounded-xl bg-zinc-950 border border-zinc-800 p-2.5 flex flex-col gap-1">
+                <span class="text-[11px] text-zinc-300 font-medium">Last Frame Freeze (sec)</span>
+                <div class="flex items-center gap-1.5">
+                  <input id="endHoldInput" type="number" min="0" max="300" step="0.5" value="2.0" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-2 py-1 text-xs font-mono text-amber-300 focus:border-amber-400/70 focus:outline-none" />
+                  <span class="text-[11px] font-mono text-zinc-400">s</span>
+                </div>
+              </label>
+            </div>
+
             <div class="space-y-1.5">
               <div class="flex justify-between text-xs">
-                <span class="text-zinc-300 font-medium">Line Break Pause</span>
+                <span class="text-zinc-300 font-medium">Gap Between Lines</span>
                 <span id="linePauseVal" class="font-mono text-zinc-400">350 ms</span>
               </div>
               <input id="linePauseSlider" type="range" min="0" max="1500" step="50" value="350" class="w-full" />
@@ -233,14 +269,6 @@
                 <span id="stanzaPauseVal" class="font-mono text-zinc-400">900 ms</span>
               </div>
               <input id="stanzaPauseSlider" type="range" min="200" max="2500" step="100" value="900" class="w-full" />
-            </div>
-
-            <div class="space-y-1.5">
-              <div class="flex justify-between text-xs">
-                <span class="text-zinc-300 font-medium">Last Frame Hold (Freeze)</span>
-                <span id="endHoldVal" class="font-mono text-amber-300">1.5 s</span>
-              </div>
-              <input id="endHoldSlider" type="range" min="0" max="5000" step="250" value="1500" class="w-full" />
             </div>
           </div>
         </div>
@@ -747,8 +775,9 @@
       transition: 'fade',    // 'fade' | 'rise' | 'cut'
       wpm: 125,
       linePauseMs: 350,
+      lineHoldMs: 1500,
       stanzaPauseMs: 900,
-      endHoldMs: 1500,
+      endHoldMs: 2000,
       fontLang: 'tamil',
       fontFamily: "'Noto Sans Tamil', 'Inter', sans-serif",
       fontWeight: '700',
@@ -848,24 +877,28 @@
         if (state.mode === 'word') {
           for (let j = 0; j < tokens.length; j++) {
             const tok = tokens[j];
-            // Slightly longer hold for longer words or punctuation
             const extra = /[.,!?;:।]$/.test(tok.text) ? 180 : 0;
             const dur = Math.max(260, msPerWord + extra);
             beats.push({
               tokens: [tok],
               startMs: cursorMs,
-              endMs: cursorMs + dur
+              endMs: cursorMs + dur,
+              revealEndMs: cursorMs + dur
             });
             cursorMs += dur;
           }
+          if (beats.length > 0 && state.lineHoldMs > 0) {
+            beats[beats.length - 1].endMs += state.lineHoldMs;
+            cursorMs += state.lineHoldMs;
+          }
           cursorMs += state.linePauseMs;
         } else {
-          // 'line' or 'karaoke'
           const wordDurations = tokens.map((tok) => {
             const extra = /[.,!?;:।]$/.test(tok.text) ? 180 : 0;
             return Math.max(240, msPerWord + extra);
           });
-          const lineDur = Math.max(600, wordDurations.reduce((a, b) => a + b, 0));
+          const revealDur = Math.max(600, wordDurations.reduce((a, b) => a + b, 0));
+          const lineDur = revealDur + state.lineHoldMs;
           let wCursor = cursorMs;
           const wordTimings = tokens.map((tok, idx) => {
             const start = wCursor;
@@ -877,7 +910,8 @@
           beats.push({
             tokens: wordTimings,
             startMs: cursorMs,
-            endMs: cursorMs + lineDur
+            endMs: cursorMs + lineDur,
+            revealEndMs: cursorMs + revealDur
           });
           cursorMs += lineDur + state.linePauseMs;
         }
@@ -887,12 +921,14 @@
         beats.push({
           tokens: [{ text: 'Type or paste your words...', accent: false, startMs: 0, endMs: 2500 }],
           startMs: 0,
-          endMs: 2500
+          endMs: 2500,
+          revealEndMs: 1000
         });
         cursorMs = 2500;
       } else {
         const lastBeat = beats[beats.length - 1];
-        lastBeat.endMs += state.endHoldMs;
+        const baseEnd = lastBeat.revealEndMs || lastBeat.endMs;
+        lastBeat.endMs = baseEnd + state.endHoldMs;
         cursorMs = lastBeat.endMs;
       }
 
@@ -1655,12 +1691,21 @@
         document.getElementById('stanzaPauseVal').textContent = `${state.stanzaPauseMs} ms`;
         rebuildTimeline();
         drawPreview();
+        scheduleAutoSave();
       });
-      document.getElementById('endHoldSlider').addEventListener('input', (e) => {
-        state.endHoldMs = Number(e.target.value);
-        document.getElementById('endHoldVal').textContent = state.endHoldMs === 0 ? 'Off' : `${(state.endHoldMs / 1000).toFixed(2).replace(/\.00$/, '.0')} s`;
+      document.getElementById('lineHoldInput').addEventListener('input', (e) => {
+        const sec = Math.max(0, Math.min(60, Number(e.target.value) || 0));
+        state.lineHoldMs = Math.round(sec * 1000);
         rebuildTimeline();
         drawPreview();
+        scheduleAutoSave();
+      });
+      document.getElementById('endHoldInput').addEventListener('input', (e) => {
+        const sec = Math.max(0, Math.min(300, Number(e.target.value) || 0));
+        state.endHoldMs = Math.round(sec * 1000);
+        rebuildTimeline();
+        drawPreview();
+        scheduleAutoSave();
       });
 
       // Typography
@@ -2034,10 +2079,60 @@
       });
     }
 
-    // ---------------- Local Project Storage (IndexedDB) ----------------
+    // ---------------- Local Project Storage (localStorage Draft + IndexedDB) ----------------
     const DB_NAME = 'sol_studio_db';
     const STORE_NAME = 'projects';
+    const DRAFT_KEY = 'sol_active_draft_v1';
     let autoSaveTimer = null;
+
+    function getSerializableSettings() {
+      return {
+        script: state.script,
+        mode: state.mode,
+        transition: state.transition,
+        wpm: state.wpm,
+        lineHoldMs: state.lineHoldMs,
+        linePauseMs: state.linePauseMs,
+        stanzaPauseMs: state.stanzaPauseMs,
+        endHoldMs: state.endHoldMs,
+        fontLang: state.fontLang,
+        fontFamily: state.fontFamily,
+        fontWeight: state.fontWeight,
+        italic: state.italic,
+        textStyle: state.textStyle,
+        strokeWidth: state.strokeWidth,
+        styleColor: state.styleColor,
+        fontSizePct: state.fontSizePct,
+        lineHeight: state.lineHeight,
+        align: state.align,
+        marginPct: state.marginPct,
+        bgColor: state.bgColor,
+        textColor: state.textColor,
+        accentColor: state.accentColor,
+        useGradient: state.useGradient,
+        bgColor2: state.bgColor2,
+        gradAngle: state.gradAngle,
+        imgBlur: state.imgBlur,
+        imgDim: state.imgDim,
+        overlayOpacity: state.overlayOpacity,
+        overlayBlend: state.overlayBlend,
+        overlayAboveText: state.overlayAboveText,
+        ratio: state.ratio,
+        resolution: state.resolution,
+        fps: state.fps,
+        bitrate: state.bitrate
+      };
+    }
+
+    function saveDraftSync() {
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify({
+          projectId: state.projectId,
+          updatedAt: Date.now(),
+          settings: getSerializableSettings()
+        }));
+      } catch (e) {}
+    }
 
     function openDB() {
       return new Promise((resolve, reject) => {
@@ -2064,41 +2159,7 @@
         id: state.projectId,
         title,
         updatedAt: Date.now(),
-        settings: {
-          script: state.script,
-          mode: state.mode,
-          transition: state.transition,
-          wpm: state.wpm,
-          linePauseMs: state.linePauseMs,
-          stanzaPauseMs: state.stanzaPauseMs,
-          endHoldMs: state.endHoldMs,
-          fontLang: state.fontLang,
-          fontFamily: state.fontFamily,
-          fontWeight: state.fontWeight,
-          italic: state.italic,
-          textStyle: state.textStyle,
-          strokeWidth: state.strokeWidth,
-          styleColor: state.styleColor,
-          fontSizePct: state.fontSizePct,
-          lineHeight: state.lineHeight,
-          align: state.align,
-          marginPct: state.marginPct,
-          bgColor: state.bgColor,
-          textColor: state.textColor,
-          accentColor: state.accentColor,
-          useGradient: state.useGradient,
-          bgColor2: state.bgColor2,
-          gradAngle: state.gradAngle,
-          imgBlur: state.imgBlur,
-          imgDim: state.imgDim,
-          overlayOpacity: state.overlayOpacity,
-          overlayBlend: state.overlayBlend,
-          overlayAboveText: state.overlayAboveText,
-          ratio: state.ratio,
-          resolution: state.resolution,
-          fps: state.fps,
-          bitrate: state.bitrate
-        },
+        settings: getSerializableSettings(),
         bgImageDataUrl: state.bgImageDataUrl || null,
         overlayImageDataUrl: state.overlayImageDataUrl || null
       };
@@ -2116,10 +2177,11 @@
     }
 
     function scheduleAutoSave() {
+      saveDraftSync();
       const badge = document.getElementById('saveStatusBadge');
       if (badge) badge.textContent = 'Saving...';
       clearTimeout(autoSaveTimer);
-      autoSaveTimer = setTimeout(() => { saveProjectToDB(); }, 700);
+      autoSaveTimer = setTimeout(() => { saveProjectToDB(); }, 350);
     }
 
     async function listProjectsFromDB() {
@@ -2175,8 +2237,8 @@
       document.getElementById('linePauseVal').textContent = `${state.linePauseMs} ms`;
       document.getElementById('stanzaPauseSlider').value = state.stanzaPauseMs;
       document.getElementById('stanzaPauseVal').textContent = `${state.stanzaPauseMs} ms`;
-      document.getElementById('endHoldSlider').value = state.endHoldMs;
-      document.getElementById('endHoldVal').textContent = state.endHoldMs === 0 ? 'Off' : `${(state.endHoldMs / 1000).toFixed(2).replace(/\.00$/, '.0')} s`;
+      document.getElementById('lineHoldInput').value = (state.lineHoldMs / 1000).toString();
+      document.getElementById('endHoldInput').value = (state.endHoldMs / 1000).toString();
 
       document.getElementById('weightSelect').value = state.fontWeight;
       document.getElementById('fontSizeSlider').value = state.fontSizePct;
@@ -2302,7 +2364,7 @@
           tx.onerror = resolve;
         });
       } catch (e) {}
-      try { localStorage.removeItem('sol_onboarded_v1'); } catch (e) {}
+      try { localStorage.removeItem('sol_onboarded_v1'); localStorage.removeItem(DRAFT_KEY); } catch (e) {}
       try {
         if ('caches' in window) {
           const keys = await caches.keys();
@@ -2315,13 +2377,53 @@
       showToast('Cache & local storage cleared');
     }
 
+    // Flush state immediately when iOS Safari backgrounds or closes the tab
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') {
+        saveDraftSync();
+        saveProjectToDB();
+      }
+    });
+    window.addEventListener('pagehide', () => {
+      saveDraftSync();
+      saveProjectToDB();
+    });
+
     // Init
-    window.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded', async () => {
       lucide.createIcons();
       bindUI();
 
-      // Auto-save whenever user edits text
+      // Auto-save whenever user edits text or settings
       scriptInput.addEventListener('input', () => scheduleAutoSave());
+      document.querySelectorAll('input, select').forEach((el) => {
+        el.addEventListener('change', () => scheduleAutoSave());
+      });
+
+      // Restore synchronous draft first (prevents reset on iOS Safari tab reload)
+      let restoredFromDraft = false;
+      try {
+        const rawDraft = localStorage.getItem(DRAFT_KEY);
+        if (rawDraft) {
+          const draft = JSON.parse(rawDraft);
+          if (draft && draft.settings) {
+            await applyProject({ id: draft.projectId, settings: draft.settings });
+            restoredFromDraft = true;
+          }
+        }
+      } catch (e) {}
+
+      // Also restore images (or latest project) from IndexedDB
+      try {
+        const allProjects = await listProjectsFromDB();
+        if (allProjects.length > 0) {
+          const match = state.projectId ? allProjects.find((p) => p.id === state.projectId) : null;
+          const target = match || (!restoredFromDraft ? allProjects[0] : null);
+          if (target) {
+            await applyProject(target);
+          }
+        }
+      } catch (e) {}
 
       // Hub & Onboarding bindings
       document.getElementById('openHubBtn').addEventListener('click', openHub);
@@ -2365,11 +2467,55 @@
         openHub();
       });
 
-      // Check first-run onboarding
-      let onboarded = false;
-      try { onboarded = localStorage.getItem('sol_onboarded_v1') === '1'; } catch (e) {}
-      if (!onboarded) {
-        document.getElementById('onboardingModal').classList.remove('hidden');
+      // Master Passcode Gate (first instance per device)
+      const MASTER_HASH = '3e1d9f39584a7631ec4edf12f3d13f2ea1c2ad04e05e69333ca50a8249cd342c';
+      const UNLOCK_KEY = 'sol_unlocked_v1';
+
+      async function sha256Hex(str) {
+        if (window.crypto && crypto.subtle) {
+          const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+          return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+        }
+        return null;
+      }
+
+      function checkOnboarding() {
+        let onboarded = false;
+        try { onboarded = localStorage.getItem('sol_onboarded_v1') === '1'; } catch (e) {}
+        if (!onboarded) {
+          document.getElementById('onboardingModal').classList.remove('hidden');
+        }
+      }
+
+      let unlocked = false;
+      try { unlocked = localStorage.getItem(UNLOCK_KEY) === '1'; } catch (e) {}
+
+      if (!unlocked) {
+        const lockEl = document.getElementById('lockScreen');
+        const lockForm = document.getElementById('lockForm');
+        const passInput = document.getElementById('passcodeInput');
+        const lockErr = document.getElementById('lockError');
+        lockEl.classList.remove('hidden');
+        setTimeout(() => passInput.focus(), 100);
+
+        lockForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const val = passInput.value.trim();
+          const hash = await sha256Hex(val);
+          const ok = hash ? (hash === MASTER_HASH) : (btoa(val) === 'Mjg0NjE5NzM=');
+          if (ok) {
+            try { localStorage.setItem(UNLOCK_KEY, '1'); } catch (err) {}
+            lockErr.classList.add('hidden');
+            lockEl.classList.add('hidden');
+            checkOnboarding();
+          } else {
+            lockErr.classList.remove('hidden');
+            passInput.value = '';
+            passInput.focus();
+          }
+        });
+      } else {
+        checkOnboarding();
       }
 
       updatePreviewCanvasSize();
