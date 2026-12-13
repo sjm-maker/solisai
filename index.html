@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SOL (சொல்) — Typography Video Studio</title>
+  <meta name="theme-color" content="#09090b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/build/mp4-muxer.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@400;600;700;800&family=Hind+Madurai:wght@400;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,600&family=Kavivanar&family=Mukta+Malar:wght@400;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700;800&family=Noto+Serif+Tamil:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Space+Grotesk:wght@500;700&family=Tiro+Tamil:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #09090b;
+      color: #f4f4f5;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Custom thin scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #27272a;
+      height: 6px;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #f4f4f5;
+      cursor: pointer;
+      border: 2px solid #09090b;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+    }
+    input[type="color"] {
+      -webkit-appearance: none;
+      border: none;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+    input[type="color"]::-webkit-color-swatch {
+      border: 1px solid #3f3f46;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-zinc-950 text-zinc-100 selection:bg-amber-400/30">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-zinc-100 text-zinc-950 flex items-center justify-center font-extrabold text-sm tracking-tight shrink-0">
+          சொ
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="font-bold text-sm sm:text-base tracking-tight truncate">SOL Studio</h1>
+            <span id="headerSpecsBadge" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-zinc-900 border border-zinc-800 text-zinc-400">
+              1080×1920 · 30fps
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Orientation Toggle + Export -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="inline-flex rounded-lg bg-zinc-900 p-0.5 border border-zinc-800" role="group" aria-label="Aspect Ratio">
+          <button id="hdrRatio916" type="button" class="px-2.5 py-1.5 rounded-md text-xs font-semibold transition flex items-center gap-1.5 bg-zinc-100 text-zinc-950">
+            <span class="w-2.5 h-3.5 border border-current rounded-[2px] inline-block"></span>
+            <span>9:16</span>
+          </button>
+          <button id="hdrRatio169" type="button" class="px-2.5 py-1.5 rounded-md text-xs font-semibold transition flex items-center gap-1.5 text-zinc-400 hover:text-zinc-200">
+            <span class="w-3.5 h-2.5 border border-current rounded-[2px] inline-block"></span>
+            <span>16:9</span>
+          </button>
+        </div>
+
+        <button id="headerExportBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 active:scale-[0.98] text-zinc-950 font-semibold text-xs sm:text-sm transition flex items-center gap-1.5 shadow-sm">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>Export MP4</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+    <!-- Left Column: Live Canvas Preview & Transport -->
+    <section class="lg:col-span-6 xl:col-span-7 flex flex-col gap-3 lg:sticky lg:top-20">
+      <div class="relative w-full rounded-2xl bg-zinc-900/70 border border-zinc-800/80 p-3 sm:p-5 flex items-center justify-center overflow-hidden min-h-[340px] sm:min-h-[440px]">
+        <!-- Subtle checker behind canvas -->
+        <div id="canvasWrapper" class="relative shadow-2xl rounded-lg overflow-hidden ring-1 ring-white/10 transition-all duration-300 flex items-center justify-center bg-black" style="max-height: 64vh;">
+          <canvas id="previewCanvas" class="block w-full h-full object-contain"></canvas>
+        </div>
+      </div>
+
+      <!-- Transport Controls -->
+      <div class="rounded-xl bg-zinc-900/80 border border-zinc-800/80 px-3.5 py-3 flex flex-col gap-2.5">
+        <div class="flex items-center gap-3">
+          <button id="playPauseBtn" type="button" class="w-10 h-10 rounded-full bg-zinc-100 hover:bg-white text-zinc-950 flex items-center justify-center transition shrink-0 active:scale-95" aria-label="Play or Pause">
+            <i id="playIcon" data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
+          </button>
+          <button id="restartBtn" type="button" class="w-9 h-9 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-200 flex items-center justify-center transition shrink-0" aria-label="Restart">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+          </button>
+
+          <div class="flex-1 flex flex-col gap-1">
+            <input id="timelineSlider" type="range" min="0" max="1000" value="0" class="w-full" aria-label="Timeline Scrubber" />
+            <div class="flex items-center justify-between text-[11px] font-mono text-zinc-400">
+              <span id="timeReadout">00:00.0 / 00:00.0</span>
+              <span id="beatReadout" class="text-zinc-300">Beat 1 / 1</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Customization Studio -->
+    <section class="lg:col-span-6 xl:col-span-5 rounded-2xl bg-zinc-900/70 border border-zinc-800/80 overflow-hidden flex flex-col">
+      <!-- Tabs -->
+      <nav class="grid grid-cols-4 border-b border-zinc-800 bg-zinc-950/50 p-1 gap-1" role="tablist">
+        <button data-tab="text" type="button" class="tab-btn py-2 px-1 rounded-lg text-xs font-semibold transition flex flex-col sm:flex-row items-center justify-center gap-1 bg-zinc-800 text-zinc-100">
+          <i data-lucide="align-left" class="w-3.5 h-3.5"></i>
+          <span>Text</span>
+        </button>
+        <button data-tab="type" type="button" class="tab-btn py-2 px-1 rounded-lg text-xs font-semibold transition flex flex-col sm:flex-row items-center justify-center gap-1 text-zinc-400 hover:text-zinc-200">
+          <i data-lucide="type" class="w-3.5 h-3.5"></i>
+          <span>Fonts</span>
+        </button>
+        <button data-tab="bg" type="button" class="tab-btn py-2 px-1 rounded-lg text-xs font-semibold transition flex flex-col sm:flex-row items-center justify-center gap-1 text-zinc-400 hover:text-zinc-200">
+          <i data-lucide="palette" class="w-3.5 h-3.5"></i>
+          <span>Backdrop</span>
+        </button>
+        <button data-tab="export" type="button" class="tab-btn py-2 px-1 rounded-lg text-xs font-semibold transition flex flex-col sm:flex-row items-center justify-center gap-1 text-zinc-400 hover:text-zinc-200">
+          <i data-lucide="sliders" class="w-3.5 h-3.5"></i>
+          <span>Quality</span>
+        </button>
+      </nav>
+
+      <!-- Tab Panels -->
+      <div class="p-4 sm:p-5 space-y-5 max-h-[68vh] overflow-y-auto">
+
+        <!-- TAB 1: TEXT & RHYTHM -->
+        <div id="panel-text" class="tab-panel space-y-4">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <label for="scriptInput" class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Your Words / Poetry</label>
+            <div class="flex items-center gap-1.5">
+              <button id="sampleTamilBtn" type="button" class="px-2.5 py-1 rounded-md bg-zinc-800 hover:bg-zinc-700 text-[11px] font-medium text-zinc-200 transition">தமிழ் Sample</button>
+              <button id="sampleEnglishBtn" type="button" class="px-2.5 py-1 rounded-md bg-zinc-800 hover:bg-zinc-700 text-[11px] font-medium text-zinc-200 transition">English Sample</button>
+              <button id="clearTextBtn" type="button" class="px-2 py-1 rounded-md bg-zinc-800/60 hover:bg-zinc-700 text-[11px] font-medium text-zinc-400 hover:text-zinc-200 transition">Clear</button>
+            </div>
+          </div>
+
+          <textarea id="scriptInput" rows="7" class="w-full rounded-xl bg-zinc-950 border border-zinc-800 focus:border-amber-400/70 focus:outline-none p-3 text-sm leading-relaxed text-zinc-100 placeholder-zinc-600 resize-y" placeholder="Paste your Tamil or English poem here...&#10;Each line becomes a beat.&#10;Blank lines add a pause."></textarea>
+          <p class="text-[11px] text-zinc-400 leading-snug">
+            Tip: Each line break creates a beat. Leave a blank line for a stanza pause, or wrap <code class="px-1 py-0.5 rounded bg-zinc-800 text-amber-300">*words*</code> in asterisks to highlight them in your accent color.
+          </p>
+
+          <!-- Display Mode -->
+          <div class="space-y-1.5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400 block">Caption Mode</span>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1 bg-zinc-950 p-1 rounded-xl border border-zinc-800">
+              <button data-mode="word-reveal" type="button" class="mode-btn py-2 px-1.5 rounded-lg text-[11px] font-semibold bg-zinc-800 text-zinc-100 transition">Word Reveal</button>
+              <button data-mode="line" type="button" class="mode-btn py-2 px-1.5 rounded-lg text-[11px] font-semibold text-zinc-400 hover:text-zinc-200 transition">Line-by-Line</button>
+              <button data-mode="karaoke" type="button" class="mode-btn py-2 px-1.5 rounded-lg text-[11px] font-semibold text-zinc-400 hover:text-zinc-200 transition">Karaoke Line</button>
+              <button data-mode="word" type="button" class="mode-btn py-2 px-1.5 rounded-lg text-[11px] font-semibold text-zinc-400 hover:text-zinc-200 transition">Word-by-Word</button>
+            </div>
+          </div>
+
+          <!-- Transition Style -->
+          <div class="space-y-1.5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400 block">Animation Style</span>
+            <div class="grid grid-cols-3 gap-1 bg-zinc-950 p-1 rounded-xl border border-zinc-800">
+              <button data-transition="fade" type="button" class="trans-btn py-2 px-1.5 rounded-lg text-[11px] font-semibold bg-zinc-800 text-zinc-100 transition">Soft Fade</button>
+              <button data-transition="rise" type="button" class="trans-btn py-2 px-1.5 rounded-lg text-[11px] font-semibold text-zinc-400 hover:text-zinc-200 transition">Subtle Rise</button>
+              <button data-transition="cut" type="button" class="trans-btn py-2 px-1.5 rounded-lg text-[11px] font-semibold text-zinc-400 hover:text-zinc-200 transition">Crisp Cut</button>
+              <button data-transition="typewriter" type="button" class="trans-btn py-2 px-1.5 rounded-lg text-[11px] font-semibold text-zinc-400 hover:text-zinc-200 transition">Typewriter</button>
+              <button data-transition="scale" type="button" class="trans-btn py-2 px-1.5 rounded-lg text-[11px] font-semibold text-zinc-400 hover:text-zinc-200 transition">Scale In</button>
+              <button data-transition="blur" type="button" class="trans-btn py-2 px-1.5 rounded-lg text-[11px] font-semibold text-zinc-400 hover:text-zinc-200 transition">Blur Fade</button>
+            </div>
+          </div>
+
+          <!-- Pacing Sliders -->
+          <div class="space-y-3 pt-1">
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs">
+                <span class="text-zinc-300 font-medium">Reading Pace</span>
+                <span id="wpmVal" class="font-mono text-zinc-400">125 WPM</span>
+              </div>
+              <input id="wpmSlider" type="range" min="60" max="240" step="5" value="125" class="w-full" />
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs">
+                <span class="text-zinc-300 font-medium">Line Break Pause</span>
+                <span id="linePauseVal" class="font-mono text-zinc-400">350 ms</span>
+              </div>
+              <input id="linePauseSlider" type="range" min="0" max="1500" step="50" value="350" class="w-full" />
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs">
+                <span class="text-zinc-300 font-medium">Stanza Break Pause</span>
+                <span id="stanzaPauseVal" class="font-mono text-zinc-400">900 ms</span>
+              </div>
+              <input id="stanzaPauseSlider" type="range" min="200" max="2500" step="100" value="900" class="w-full" />
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: TYPOGRAPHY -->
+        <div id="panel-type" class="tab-panel hidden space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label for="fontSelect" class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Font Family</label>
+              <div class="inline-flex rounded-lg bg-zinc-950 p-0.5 border border-zinc-800" role="group" aria-label="Font Language">
+                <button data-fontlang="tamil" type="button" class="fontlang-btn px-2.5 py-1 rounded-md text-[11px] font-semibold bg-zinc-800 text-zinc-100 transition">தமிழ் (7)</button>
+                <button data-fontlang="english" type="button" class="fontlang-btn px-2.5 py-1 rounded-md text-[11px] font-semibold text-zinc-400 hover:text-zinc-200 transition">English (5)</button>
+              </div>
+            </div>
+            <select id="fontSelect" class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2.5 text-sm text-zinc-100 focus:border-amber-400/70 focus:outline-none"></select>
+            <div id="fontSpecimen" class="rounded-xl bg-zinc-950/70 border border-zinc-800/80 px-3 py-2 text-center text-base text-zinc-200 truncate">
+              அமைதி என்பது · Clarity
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="space-y-1.5">
+              <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400 block">Weight</span>
+              <select id="weightSelect" class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-2.5 py-2 text-xs font-semibold text-zinc-100 focus:outline-none">
+                <option value="400">400 Regular</option>
+                <option value="600">600 SemiBold</option>
+                <option value="700" selected>700 Bold</option>
+                <option value="800">800 ExtraBold</option>
+              </select>
+            </div>
+            <div class="space-y-1.5">
+              <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400 block">Slant</span>
+              <button id="italicToggleBtn" type="button" aria-pressed="false" class="w-full py-2 px-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-semibold text-zinc-400 hover:text-zinc-200 italic transition">
+                Italic
+              </button>
+            </div>
+            <div class="space-y-1.5">
+              <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400 block">Align</span>
+              <div class="grid grid-cols-2 gap-1 bg-zinc-950 p-1 rounded-xl border border-zinc-800">
+                <button data-align="center" type="button" class="align-btn py-1 rounded-lg text-xs font-semibold bg-zinc-800 text-zinc-100 transition">Center</button>
+                <button data-align="left" type="button" class="align-btn py-1 rounded-lg text-xs font-semibold text-zinc-400 hover:text-zinc-200 transition">Left</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400 block">Text Style</span>
+            <div class="grid grid-cols-4 gap-1 bg-zinc-950 p-1 rounded-xl border border-zinc-800">
+              <button data-textstyle="fill" type="button" class="tstyle-btn py-1.5 px-1 rounded-lg text-[11px] font-semibold bg-zinc-800 text-zinc-100 transition">Fill</button>
+              <button data-textstyle="outline" type="button" class="tstyle-btn py-1.5 px-1 rounded-lg text-[11px] font-semibold text-zinc-400 hover:text-zinc-200 transition">Outline</button>
+              <button data-textstyle="stroke-fill" type="button" class="tstyle-btn py-1.5 px-1 rounded-lg text-[11px] font-semibold text-zinc-400 hover:text-zinc-200 transition">Stroke+Fill</button>
+              <button data-textstyle="boxed" type="button" class="tstyle-btn py-1.5 px-1 rounded-lg text-[11px] font-semibold text-zinc-400 hover:text-zinc-200 transition">Boxed</button>
+            </div>
+          </div>
+
+          <div id="textStyleControls" class="hidden rounded-xl bg-zinc-950 border border-zinc-800 p-3 space-y-2.5">
+            <div id="strokeWidthRow" class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <span class="text-zinc-300 font-medium">Stroke Thickness</span>
+                <span id="strokeWidthVal" class="font-mono text-zinc-400">3 px</span>
+              </div>
+              <input id="strokeWidthSlider" type="range" min="1" max="10" step="0.5" value="3" class="w-full" />
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span id="styleColorLabel" class="text-xs text-zinc-300 font-medium">Outline Color</span>
+              <div class="flex items-center gap-2">
+                <input id="styleColorPicker" type="color" value="#FBBF24" class="w-7 h-7" />
+                <span id="styleColorHex" class="text-[11px] font-mono text-zinc-300 uppercase">#FBBF24</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-3 pt-1">
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs">
+                <span class="text-zinc-300 font-medium">Text Size</span>
+                <span id="fontSizeVal" class="font-mono text-zinc-400">100%</span>
+              </div>
+              <input id="fontSizeSlider" type="range" min="55" max="165" step="5" value="100" class="w-full" />
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs">
+                <span class="text-zinc-300 font-medium">Line Height</span>
+                <span id="lineHeightVal" class="font-mono text-zinc-400">1.35</span>
+              </div>
+              <input id="lineHeightSlider" type="range" min="1.05" max="1.95" step="0.05" value="1.35" class="w-full" />
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs">
+                <span class="text-zinc-300 font-medium">Safe Margin</span>
+                <span id="marginVal" class="font-mono text-zinc-400">12%</span>
+              </div>
+              <input id="marginSlider" type="range" min="6" max="24" step="1" value="12" class="w-full" />
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: BACKDROP & COLORS -->
+        <div id="panel-bg" class="tab-panel hidden space-y-4">
+          <div class="space-y-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400 block">Curated Themes</span>
+            <div class="grid grid-cols-5 gap-2">
+              <button data-preset="obsidian" type="button" class="preset-btn group flex flex-col items-center gap-1 p-1.5 rounded-xl border border-amber-400/70 bg-zinc-950 transition">
+                <span class="w-full h-7 rounded-md bg-[#0A0A0A] border border-zinc-700 flex items-center justify-center text-[11px] font-bold text-[#F4F4F0]">Aa</span>
+                <span class="text-[10px] text-zinc-300">Obsidian</span>
+              </button>
+              <button data-preset="paper" type="button" class="preset-btn group flex flex-col items-center gap-1 p-1.5 rounded-xl border border-zinc-800 bg-zinc-950 hover:border-zinc-600 transition">
+                <span class="w-full h-7 rounded-md bg-[#FAF9F6] border border-zinc-300 flex items-center justify-center text-[11px] font-bold text-[#111111]">Aa</span>
+                <span class="text-[10px] text-zinc-300">Paper</span>
+              </button>
+              <button data-preset="midnight" type="button" class="preset-btn group flex flex-col items-center gap-1 p-1.5 rounded-xl border border-zinc-800 bg-zinc-950 hover:border-zinc-600 transition">
+                <span class="w-full h-7 rounded-md bg-[#0B1120] border border-slate-700 flex items-center justify-center text-[11px] font-bold text-[#F8FAFC]">Aa</span>
+                <span class="text-[10px] text-zinc-300">Midnight</span>
+              </button>
+              <button data-preset="terracotta" type="button" class="preset-btn group flex flex-col items-center gap-1 p-1.5 rounded-xl border border-zinc-800 bg-zinc-950 hover:border-zinc-600 transition">
+                <span class="w-full h-7 rounded-md bg-[#2A1810] border border-amber-900/60 flex items-center justify-center text-[11px] font-bold text-[#FDF6EC]">Aa</span>
+                <span class="text-[10px] text-zinc-300">Earth</span>
+              </button>
+              <button data-preset="sage" type="button" class="preset-btn group flex flex-col items-center gap-1 p-1.5 rounded-xl border border-zinc-800 bg-zinc-950 hover:border-zinc-600 transition">
+                <span class="w-full h-7 rounded-md bg-[#11221B] border border-emerald-900/60 flex items-center justify-center text-[11px] font-bold text-[#ECFDF5]">Aa</span>
+                <span class="text-[10px] text-zinc-300">Forest</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Custom Colors -->
+          <div class="grid grid-cols-3 gap-2.5">
+            <label class="flex flex-col gap-1.5 bg-zinc-950 p-2.5 rounded-xl border border-zinc-800">
+              <span class="text-[11px] text-zinc-400 font-medium">Background</span>
+              <div class="flex items-center gap-2">
+                <input id="bgColorPicker" type="color" value="#0A0A0A" class="w-7 h-7" />
+                <span id="bgHexText" class="text-[11px] font-mono text-zinc-300 uppercase">#0A0A0A</span>
+              </div>
+            </label>
+            <label class="flex flex-col gap-1.5 bg-zinc-950 p-2.5 rounded-xl border border-zinc-800">
+              <span class="text-[11px] text-zinc-400 font-medium">Text</span>
+              <div class="flex items-center gap-2">
+                <input id="textColorPicker" type="color" value="#F4F4F0" class="w-7 h-7" />
+                <span id="textHexText" class="text-[11px] font-mono text-zinc-300 uppercase">#F4F4F0</span>
+              </div>
+            </label>
+            <label class="flex flex-col gap-1.5 bg-zinc-950 p-2.5 rounded-xl border border-zinc-800">
+              <span class="text-[11px] text-zinc-400 font-medium">Accent</span>
+              <div class="flex items-center gap-2">
+                <input id="accentColorPicker" type="color" value="#FBBF24" class="w-7 h-7" />
+                <span id="accentHexText" class="text-[11px] font-mono text-zinc-300 uppercase">#FBBF24</span>
+              </div>
+            </label>
+          </div>
+
+          <!-- Optional Gradient -->
+          <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-3 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-zinc-200">Subtle Gradient Background</span>
+              <button id="gradientToggle" type="button" role="switch" aria-checked="false" class="w-10 h-5 rounded-full bg-zinc-800 p-0.5 transition flex items-center">
+                <span class="w-4 h-4 rounded-full bg-zinc-400 transition-transform"></span>
+              </button>
+            </div>
+            <div id="gradientControls" class="hidden grid grid-cols-2 gap-3 pt-1">
+              <label class="flex items-center gap-2">
+                <input id="bgColor2Picker" type="color" value="#1E1B4B" class="w-7 h-7" />
+                <span class="text-xs text-zinc-400">Second Color</span>
+              </label>
+              <div class="space-y-1">
+                <div class="flex justify-between text-[11px] text-zinc-400">
+                  <span>Angle</span>
+                  <span id="gradAngleVal" class="font-mono">145°</span>
+                </div>
+                <input id="gradAngleSlider" type="range" min="0" max="360" step="5" value="145" class="w-full" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Background Image Upload -->
+          <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-3 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-medium text-zinc-200">Background Image (Optional)</span>
+              <div class="flex items-center gap-1.5">
+                <label class="px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-100 cursor-pointer transition flex items-center gap-1.5">
+                  <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+                  <span>Choose Image</span>
+                  <input id="bgImageInput" type="file" accept="image/*" class="hidden" />
+                </label>
+                <button id="removeBgImageBtn" type="button" class="hidden px-2 py-1.5 rounded-lg bg-red-950/60 hover:bg-red-900/60 text-xs font-medium text-red-300 transition">
+                  Remove
+                </button>
+              </div>
+            </div>
+
+            <div id="bgImageControls" class="hidden space-y-2.5 pt-1">
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs">
+                  <span class="text-zinc-400">Image Blur</span>
+                  <span id="imgBlurVal" class="font-mono text-zinc-300">4 px</span>
+                </div>
+                <input id="imgBlurSlider" type="range" min="0" max="24" step="1" value="4" class="w-full" />
+              </div>
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs">
+                  <span class="text-zinc-400">Backdrop Dim / Tint</span>
+                  <span id="imgDimVal" class="font-mono text-zinc-300">55%</span>
+                </div>
+                <input id="imgDimSlider" type="range" min="0" max="92" step="2" value="55" class="w-full" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: QUALITY & EXPORT -->
+        <div id="panel-export" class="tab-panel hidden space-y-4">
+          <div class="space-y-1.5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400 block">Orientation</span>
+            <div class="grid grid-cols-2 gap-2">
+              <button data-ratio="9:16" type="button" class="ratio-btn py-2.5 px-3 rounded-xl border border-amber-400/70 bg-zinc-950 text-xs font-semibold text-zinc-100 flex items-center justify-center gap-2 transition">
+                <span class="w-3 h-4 border border-current rounded-[2px]"></span>
+                <span>9:16 Portrait (Reels)</span>
+              </button>
+              <button data-ratio="16:9" type="button" class="ratio-btn py-2.5 px-3 rounded-xl border border-zinc-800 bg-zinc-950 text-xs font-semibold text-zinc-400 hover:text-zinc-200 flex items-center justify-center gap-2 transition">
+                <span class="w-4 h-3 border border-current rounded-[2px]"></span>
+                <span>16:9 Landscape (YouTube)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400 block">Resolution</span>
+            <div class="grid grid-cols-3 gap-1.5 bg-zinc-950 p-1 rounded-xl border border-zinc-800">
+              <button data-res="720" type="button" class="res-btn py-2 px-2 rounded-lg text-xs font-semibold text-zinc-400 hover:text-zinc-200 transition">720p HD</button>
+              <button data-res="1080" type="button" class="res-btn py-2 px-2 rounded-lg text-xs font-semibold bg-zinc-800 text-zinc-100 transition">1080p FHD</button>
+              <button data-res="2160" type="button" class="res-btn py-2 px-2 rounded-lg text-xs font-semibold text-zinc-400 hover:text-zinc-200 transition">4K UHD</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="space-y-1.5">
+              <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400 block">Frame Rate</span>
+              <div class="grid grid-cols-3 gap-1 bg-zinc-950 p-1 rounded-xl border border-zinc-800">
+                <button data-fps="24" type="button" class="fps-btn py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-zinc-200 transition">24</button>
+                <button data-fps="30" type="button" class="fps-btn py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 text-zinc-100 transition">30</button>
+                <button data-fps="60" type="button" class="fps-btn py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-zinc-200 transition">60</button>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400 block">Bitrate Quality</span>
+              <select id="bitrateSelect" class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs font-semibold text-zinc-100 focus:outline-none">
+                <option value="5000000">Standard (5 Mbps)</option>
+                <option value="10000000" selected>High (10 Mbps)</option>
+                <option value="20000000">Studio (20 Mbps)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="encoderCapabilityBox" class="rounded-xl bg-zinc-950 border border-zinc-800 p-3 text-xs text-zinc-400 flex items-start gap-2.5">
+            <i data-lucide="cpu" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+            <div class="space-y-0.5">
+              <div id="encoderTitle" class="font-semibold text-zinc-200">Checking hardware encoder...</div>
+              <div id="encoderDesc" class="text-[11px] text-zinc-400">Will export frame-accurate MP4 directly in your browser.</div>
+            </div>
+          </div>
+
+          <button id="panelExportBtn" type="button" class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-[0.99] text-zinc-950 font-bold text-sm transition flex items-center justify-center gap-2 shadow-lg">
+            <i data-lucide="film" class="w-4 h-4"></i>
+            <span>Render & Download MP4</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Export Progress / Result Modal -->
+  <div id="exportModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-zinc-900 border border-zinc-800 p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h2 id="modalTitle" class="font-bold text-base text-zinc-100">Rendering Video...</h2>
+        <button id="modalCloseBtn" type="button" class="hidden p-1 rounded-lg text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div id="exportProgressView" class="space-y-3">
+        <div class="w-full h-2.5 rounded-full bg-zinc-800 overflow-hidden">
+          <div id="exportProgressBar" class="h-full bg-amber-400 transition-all duration-150" style="width: 0%;"></div>
+        </div>
+        <div class="flex justify-between text-xs font-mono text-zinc-400">
+          <span id="exportStatusText">Preparing frames...</span>
+          <span id="exportPercentText">0%</span>
+        </div>
+        <button id="cancelExportBtn" type="button" class="w-full py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-200 transition">
+          Cancel Render
+        </button>
+      </div>
+
+      <div id="exportDoneView" class="hidden space-y-3">
+        <video id="exportedVideoPreview" controls playsinline class="w-full max-h-64 rounded-xl bg-black border border-zinc-800"></video>
+        <div class="flex items-center justify-between text-xs text-zinc-400">
+          <span id="exportFileMeta">Ready to save</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <a id="downloadLinkBtn" download="sol-typography.mp4" class="py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold text-xs text-center flex items-center justify-center gap-1.5 cursor-pointer transition">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Save MP4</span>
+          </a>
+          <button id="doneCloseBtn" type="button" class="py-2.5 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-semibold text-xs transition">
+            Back to Studio
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-zinc-800 border border-zinc-700 text-xs font-medium text-zinc-100 shadow-xl"></div>
+
+  <script>
+    // Samples
+    const SAMPLES = {
+      tamil: `அமைதி என்பது\nசத்தமற்ற வெளியல்ல.\n\nஅது *உள்ளே* நிகழும்\nஒரு தெளிவு.\n\nவார்த்தைகள் குறையும் போது,\nஅர்த்தங்கள் *பேசத்* தொடங்கும்.`,
+      english: `Silence is not\nan empty room.\n\nIt is the *clarity*\nthat arrives\nwhen the noise settles.\n\nSpeak *fewer* words.\nLet each one stay.`
+    };
+
+    const PRESETS = {
+      obsidian:   { bg: '#0A0A0A', text: '#F4F4F0', accent: '#FBBF24', bg2: '#1E1B4B' },
+      paper:      { bg: '#FAF9F6', text: '#111111', accent: '#B91C1C', bg2: '#E7E5E4' },
+      midnight:   { bg: '#0B1120', text: '#F8FAFC', accent: '#38BDF8', bg2: '#1E1B4B' },
+      terracotta: { bg: '#2A1810', text: '#FDF6EC', accent: '#F59E0B', bg2: '#451A03' },
+      sage:       { bg: '#11221B', text: '#ECFDF5', accent: '#6EE7B7', bg2: '#064E3B' }
+    };
+
+    const FONT_CATALOG = {
+      tamil: [
+        { label: 'Noto Sans Tamil — Clean Geometric', value: "'Noto Sans Tamil', 'Inter', sans-serif" },
+        { label: 'Noto Serif Tamil — Literary Poetic', value: "'Noto Serif Tamil', 'Instrument Serif', serif" },
+        { label: 'Tiro Tamil — Classical Book Serif', value: "'Tiro Tamil', 'Instrument Serif', serif" },
+        { label: 'Anek Tamil — Bold Modern Display', value: "'Anek Tamil', 'Space Grotesk', sans-serif" },
+        { label: 'Hind Madurai — Warm Humanist Sans', value: "'Hind Madurai', 'Inter', sans-serif" },
+        { label: 'Mukta Malar — Balanced Contemporary', value: "'Mukta Malar', 'Inter', sans-serif" },
+        { label: 'Kavivanar — Expressive Handwriting', value: "'Kavivanar', 'Noto Sans Tamil', cursive" }
+      ],
+      english: [
+        { label: 'Space Grotesk — Editorial Sans', value: "'Space Grotesk', 'Noto Sans Tamil', sans-serif" },
+        { label: 'Instrument Serif — Classic Poetry', value: "'Instrument Serif', 'Noto Serif Tamil', serif" },
+        { label: 'Playfair Display — High-Contrast Serif', value: "'Playfair Display', 'Noto Serif Tamil', serif" },
+        { label: 'JetBrains Mono — Code Aesthetic', value: "'JetBrains Mono', 'Noto Sans Tamil', monospace" },
+        { label: 'Inter — Minimalist Neutral', value: "'Inter', 'Noto Sans Tamil', sans-serif" }
+      ]
+    };
+
+    // App State
+    const state = {
+      script: SAMPLES.tamil,
+      mode: 'word-reveal',   // 'word-reveal' | 'line' | 'karaoke' | 'word'
+      transition: 'fade',    // 'fade' | 'rise' | 'cut'
+      wpm: 125,
+      linePauseMs: 350,
+      stanzaPauseMs: 900,
+      fontLang: 'tamil',
+      fontFamily: "'Noto Sans Tamil', 'Inter', sans-serif",
+      fontWeight: '700',
+      italic: false,
+      textStyle: 'fill',     // 'fill' | 'outline' | 'stroke-fill' | 'boxed'
+      strokeWidth: 3,
+      styleColor: '#FBBF24',
+      fontSizePct: 100,
+      lineHeight: 1.35,
+      align: 'center',       // 'center' | 'left'
+      marginPct: 12,
+      bgColor: '#0A0A0A',
+      textColor: '#F4F4F0',
+      accentColor: '#FBBF24',
+      useGradient: false,
+      bgColor2: '#1E1B4B',
+      gradAngle: 145,
+      bgImage: null,
+      imgBlur: 4,
+      imgDim: 55,
+      ratio: '9:16',         // '9:16' | '16:9'
+      resolution: 1080,      // 720 | 1080 | 2160
+      fps: 30,               // 24 | 30 | 60
+      bitrate: 10000000,
+      // Playback state
+      beats: [],
+      totalDurationMs: 0,
+      currentTimeMs: 0,
+      isPlaying: false,
+      lastFrameTs: 0,
+      rafId: null,
+      exportCancelled: false,
+      lastExportUrl: null
+    };
+
+    // DOM refs
+    const previewCanvas = document.getElementById('previewCanvas');
+    const previewCtx = previewCanvas.getContext('2d');
+    const canvasWrapper = document.getElementById('canvasWrapper');
+    const scriptInput = document.getElementById('scriptInput');
+    const timelineSlider = document.getElementById('timelineSlider');
+    const timeReadout = document.getElementById('timeReadout');
+    const beatReadout = document.getElementById('beatReadout');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function getOutputDimensions() {
+      const shortSide = state.resolution;
+      const longSide = Math.round(shortSide * 16 / 9);
+      // Ensure even dimensions for H.264
+      const even = (n) => n % 2 === 0 ? n : n + 1;
+      if (state.ratio === '9:16') {
+        return { width: even(shortSide), height: even(longSide) };
+      }
+      return { width: even(longSide), height: even(shortSide) };
+    }
+
+    // Parse script into timed beats
+    function rebuildTimeline() {
+      const rawLines = state.script.split('\n');
+      const msPerWord = 60000 / Math.max(40, state.wpm);
+      const beats = [];
+      let cursorMs = 0;
+
+      for (let i = 0; i < rawLines.length; i++) {
+        const line = rawLines[i].trim();
+        if (!line) {
+          // Blank line adds stanza pause to previous beat or gap
+          cursorMs += state.stanzaPauseMs;
+          continue;
+        }
+
+        // Parse words and *accent* markers
+        const rawWords = line.split(/\s+/).filter(Boolean);
+        const tokens = rawWords.map((w) => {
+          const isAccent = w.startsWith('*') && w.endsWith('*') && w.length > 2;
+          return {
+            text: isAccent ? w.slice(1, -1) : w,
+            accent: isAccent
+          };
+        });
+
+        if (state.mode === 'word') {
+          for (let j = 0; j < tokens.length; j++) {
+            const tok = tokens[j];
+            // Slightly longer hold for longer words or punctuation
+            const extra = /[.,!?;:।]$/.test(tok.text) ? 180 : 0;
+            const dur = Math.max(260, msPerWord + extra);
+            beats.push({
+              tokens: [tok],
+              startMs: cursorMs,
+              endMs: cursorMs + dur
+            });
+            cursorMs += dur;
+          }
+          cursorMs += state.linePauseMs;
+        } else {
+          // 'line' or 'karaoke'
+          const wordDurations = tokens.map((tok) => {
+            const extra = /[.,!?;:।]$/.test(tok.text) ? 180 : 0;
+            return Math.max(240, msPerWord + extra);
+          });
+          const lineDur = Math.max(600, wordDurations.reduce((a, b) => a + b, 0));
+          let wCursor = cursorMs;
+          const wordTimings = tokens.map((tok, idx) => {
+            const start = wCursor;
+            const end = wCursor + wordDurations[idx];
+            wCursor = end;
+            return { ...tok, startMs: start, endMs: end };
+          });
+
+          beats.push({
+            tokens: wordTimings,
+            startMs: cursorMs,
+            endMs: cursorMs + lineDur
+          });
+          cursorMs += lineDur + state.linePauseMs;
+        }
+      }
+
+      if (beats.length === 0) {
+        beats.push({
+          tokens: [{ text: 'Type or paste your words...', accent: false, startMs: 0, endMs: 2500 }],
+          startMs: 0,
+          endMs: 2500
+        });
+        cursorMs = 2500;
+      } else {
+        cursorMs += 600; // clean ending hold
+      }
+
+      state.beats = beats;
+      state.totalDurationMs = cursorMs;
+      if (state.currentTimeMs > state.totalDurationMs) {
+        state.currentTimeMs = 0;
+      }
+      updateTransportUI();
+    }
+
+    function formatTime(ms) {
+      const totalSec = Math.max(0, ms / 1000);
+      const m = Math.floor(totalSec / 60);
+      const s = (totalSec % 60).toFixed(1).padStart(4, '0');
+      return `${String(m).padStart(2, '0')}:${s}`;
+    }
+
+    function findActiveBeatIndex(timeMs) {
+      for (let i = 0; i < state.beats.length; i++) {
+        const b = state.beats[i];
+        if (timeMs >= b.startMs && timeMs <= b.endMs) return i;
+      }
+      // If between beats, return nearest upcoming or last passed
+      for (let i = 0; i < state.beats.length; i++) {
+        if (timeMs < state.beats[i].startMs) return -1;
+      }
+      return -1;
+    }
+
+    function updateTransportUI() {
+      const pct = state.totalDurationMs > 0 ? Math.round((state.currentTimeMs / state.totalDurationMs) * 1000) : 0;
+      timelineSlider.value = pct;
+      timeReadout.textContent = `${formatTime(state.currentTimeMs)} / ${formatTime(state.totalDurationMs)}`;
+      const idx = findActiveBeatIndex(state.currentTimeMs);
+      beatReadout.textContent = idx >= 0
+        ? `Beat ${idx + 1} / ${state.beats.length}`
+        : `Pause · ${state.beats.length} beats`;
+    }
+
+    // Word-wrap tokens cleanly onto lines within maxWidth
+    function wrapTokens(ctx, tokens, maxWidth, spaceWidth) {
+      const lines = [];
+      let currentLine = [];
+      let currentWidth = 0;
+
+      for (const tok of tokens) {
+        const w = ctx.measureText(tok.text).width;
+        const nextWidth = currentLine.length === 0 ? w : currentWidth + spaceWidth + w;
+        if (currentLine.length > 0 && nextWidth > maxWidth) {
+          lines.push(currentLine);
+          currentLine = [{ ...tok, width: w }];
+          currentWidth = w;
+        } else {
+          currentLine.push({ ...tok, width: w });
+          currentWidth = nextWidth;
+        }
+      }
+      if (currentLine.length > 0) lines.push(currentLine);
+      return lines;
+    }
+
+    const graphemeSegmenter = (typeof Intl !== 'undefined' && Intl.Segmenter)
+      ? new Intl.Segmenter('ta', { granularity: 'grapheme' })
+      : null;
+
+    function splitGraphemes(str) {
+      if (graphemeSegmenter) {
+        return Array.from(graphemeSegmenter.segment(str), (seg) => seg.segment);
+      }
+      return Array.from(str);
+    }
+
+    function hexToRgb(hex) {
+      const clean = hex.replace('#', '');
+      const num = parseInt(clean, 16);
+      return {
+        r: (num >> 16) & 255,
+        g: (num >> 8) & 255,
+        b: num & 255
+      };
+    }
+
+    // Core deterministic frame renderer (used for BOTH live preview and MP4 export)
+    function renderFrame(ctx, width, height, timeMs) {
+      ctx.save();
+
+      // 1. Background
+      if (state.useGradient) {
+        const rad = (state.gradAngle * Math.PI) / 180;
+        const cx = width / 2;
+        const cy = height / 2;
+        const len = Math.hypot(width, height) / 2;
+        const x0 = cx - Math.cos(rad) * len;
+        const y0 = cy - Math.sin(rad) * len;
+        const x1 = cx + Math.cos(rad) * len;
+        const y1 = cy + Math.sin(rad) * len;
+        const grad = ctx.createLinearGradient(x0, y0, x1, y1);
+        grad.addColorStop(0, state.bgColor);
+        grad.addColorStop(1, state.bgColor2);
+        ctx.fillStyle = grad;
+      } else {
+        ctx.fillStyle = state.bgColor;
+      }
+      ctx.fillRect(0, 0, width, height);
+
+      // 2. Optional Background Image (Cover fit + Blur + Tint)
+      if (state.bgImage && state.bgImage.complete && state.bgImage.naturalWidth > 0) {
+        const img = state.bgImage;
+        const imgRatio = img.naturalWidth / img.naturalHeight;
+        const canvasRatio = width / height;
+        let drawW, drawH, drawX, drawY;
+        if (imgRatio > canvasRatio) {
+          drawH = height;
+          drawW = height * imgRatio;
+          drawX = (width - drawW) / 2;
+          drawY = 0;
+        } else {
+          drawW = width;
+          drawH = width / imgRatio;
+          drawX = 0;
+          drawY = (height - drawH) / 2;
+        }
+
+        ctx.save();
+        if (state.imgBlur > 0) {
+          const scaledBlur = state.imgBlur * (width / 720);
+          ctx.filter = `blur(${scaledBlur}px)`;
+        }
+        // Overscan slightly when blurred so edges don't show dark halos
+        const pad = state.imgBlur > 0 ? 30 * (width / 720) : 0;
+        ctx.drawImage(img, drawX - pad, drawY - pad, drawW + pad * 2, drawH + pad * 2);
+        ctx.restore();
+
+        // Dim / Tint overlay using bgColor
+        if (state.imgDim > 0) {
+          const { r, g, b } = hexToRgb(state.bgColor);
+          ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${state.imgDim / 100})`;
+          ctx.fillRect(0, 0, width, height);
+        }
+      }
+
+      // 3. Active Beat & Transition
+      const beatIdx = findActiveBeatIndex(timeMs);
+      if (beatIdx < 0) {
+        ctx.restore();
+        return;
+      }
+      const beat = state.beats[beatIdx];
+      const beatDur = beat.endMs - beat.startMs;
+      const elapsed = timeMs - beat.startMs;
+      const remaining = beat.endMs - timeMs;
+
+      let alpha = 1;
+      let offsetY = 0;
+      let beatScale = 1;
+      let beatBlur = 0;
+      const fadeMs = Math.min(160, beatDur * 0.25);
+      const isInitialFrame = (beatIdx === 0 && timeMs === 0);
+
+      if (state.transition !== 'cut') {
+        if (state.mode !== 'word-reveal' && state.transition !== 'typewriter' && elapsed < fadeMs && !isInitialFrame) {
+          const t = Math.min(1, Math.max(0, elapsed / fadeMs));
+          const ease = 1 - Math.pow(1 - t, 3);
+          alpha = ease;
+          if (state.transition === 'rise') {
+            offsetY = (1 - ease) * (height * 0.018);
+          } else if (state.transition === 'scale') {
+            beatScale = 0.86 + 0.14 * ease;
+          } else if (state.transition === 'blur') {
+            beatBlur = (1 - ease) * 10;
+          }
+        } else if (remaining < fadeMs) {
+          const outT = Math.max(0, remaining / fadeMs);
+          alpha = outT;
+          if (state.transition === 'blur') {
+            beatBlur = (1 - outT) * 6;
+          }
+        }
+      }
+
+      // 4. Typography Setup
+      const baseScale = Math.min(width, height) / 1080;
+      const basePx = state.mode === 'word' ? 104 : 66;
+      const fontSize = Math.round(basePx * (state.fontSizePct / 100) * baseScale);
+      const marginX = width * (state.marginPct / 100);
+      const maxWidth = width - marginX * 2;
+
+      const fontPrefix = state.italic ? 'italic ' : '';
+      ctx.font = `${fontPrefix}${state.fontWeight} ${fontSize}px ${state.fontFamily}`;
+      ctx.textBaseline = 'middle';
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      const spaceWidth = ctx.measureText(' ').width;
+
+      const wrappedLines = wrapTokens(ctx, beat.tokens, maxWidth, spaceWidth);
+      const lineStep = fontSize * state.lineHeight;
+      const totalBlockH = wrappedLines.length * lineStep;
+      const startY = (height - totalBlockH) / 2 + lineStep / 2 + offsetY;
+
+      ctx.globalAlpha = alpha;
+
+      for (let li = 0; li < wrappedLines.length; li++) {
+        const lineTokens = wrappedLines[li];
+        const lineWidth = lineTokens.reduce((acc, t, idx) => acc + t.width + (idx > 0 ? spaceWidth : 0), 0);
+        let x = state.align === 'center' ? (width - lineWidth) / 2 : marginX;
+        const y = startY + li * lineStep;
+
+        // Draw clean editorial box behind the line when 'boxed' is active
+        if (state.textStyle === 'boxed') {
+          const padX = fontSize * 0.36;
+          const padY = fontSize * 0.22;
+          const boxW = lineWidth + padX * 2;
+          const boxH = fontSize * 1.18 + padY;
+          const boxX = x - padX;
+          const boxY = y - boxH / 2;
+          const radius = Math.min(boxH / 2, fontSize * 0.24);
+
+          ctx.save();
+          ctx.globalAlpha = alpha * 0.92;
+          ctx.fillStyle = state.styleColor;
+          ctx.beginPath();
+          if (typeof ctx.roundRect === 'function') {
+            ctx.roundRect(boxX, boxY, boxW, boxH, radius);
+          } else {
+            ctx.rect(boxX, boxY, boxW, boxH);
+          }
+          ctx.fill();
+          ctx.restore();
+        }
+
+        for (let ti = 0; ti < lineTokens.length; ti++) {
+          const tok = lineTokens[ti];
+          let wordAlpha = 1;
+          let wordOffsetY = 0;
+          let wordScale = beatScale;
+          let wordBlur = beatBlur;
+          let displayText = tok.text;
+
+          if (state.mode === 'word-reveal' && tok.startMs !== undefined) {
+            const wElapsed = timeMs - tok.startMs;
+            const wDur = Math.max(120, tok.endMs - tok.startMs);
+            const wFadeMs = Math.min(160, wDur * 0.55);
+            if (wElapsed < 0) {
+              wordAlpha = 0;
+            } else if (state.transition === 'typewriter') {
+              if (!(beatIdx === 0 && li === 0 && ti === 0 && timeMs === 0)) {
+                const graphemes = splitGraphemes(tok.text);
+                const progress = Math.min(1, Math.max(0.05, wElapsed / (wDur * 0.82)));
+                const count = Math.max(1, Math.ceil(graphemes.length * progress));
+                displayText = graphemes.slice(0, count).join('');
+              }
+            } else if (state.transition !== 'cut' && wElapsed < wFadeMs && !(beatIdx === 0 && li === 0 && ti === 0 && timeMs === 0)) {
+              const wt = Math.min(1, Math.max(0, wElapsed / wFadeMs));
+              const wEase = 1 - Math.pow(1 - wt, 3);
+              wordAlpha = wEase;
+              if (state.transition === 'rise') {
+                wordOffsetY = (1 - wEase) * (height * 0.015);
+              } else if (state.transition === 'scale') {
+                wordScale = 0.82 + 0.18 * wEase;
+              } else if (state.transition === 'blur') {
+                wordBlur = (1 - wEase) * 10;
+              }
+            }
+          } else if (state.mode === 'karaoke' && tok.startMs !== undefined) {
+            if (timeMs < tok.startMs) {
+              wordAlpha = 0.28;
+            } else if (timeMs <= tok.endMs) {
+              wordAlpha = 1;
+            } else {
+              wordAlpha = 0.88;
+            }
+          } else if (state.transition === 'typewriter' && !isInitialFrame) {
+            // Line-by-line or Single Word typewriter
+            const graphemes = splitGraphemes(tok.text);
+            const tStart = tok.startMs !== undefined ? tok.startMs : beat.startMs;
+            const tEnd = tok.endMs !== undefined ? tok.endMs : beat.endMs;
+            const tDur = Math.max(120, (tEnd - tStart) * 0.82);
+            const tElapsed = timeMs - tStart;
+            if (tElapsed < 0) {
+              wordAlpha = 0;
+            } else {
+              const progress = Math.min(1, Math.max(0.05, tElapsed / tDur));
+              const count = Math.max(1, Math.ceil(graphemes.length * progress));
+              displayText = graphemes.slice(0, count).join('');
+            }
+          }
+
+          if (wordAlpha > 0) {
+            ctx.save();
+            ctx.globalAlpha = alpha * wordAlpha;
+            if (wordBlur > 0.2) {
+              ctx.filter = `blur(${(wordBlur * baseScale).toFixed(1)}px)`;
+            }
+            const fillCol = tok.accent ? state.accentColor : state.textColor;
+            const wy = y + wordOffsetY;
+
+            if (wordScale !== 1) {
+              const cx = x + tok.width / 2;
+              ctx.translate(cx, wy);
+              ctx.scale(wordScale, wordScale);
+              ctx.translate(-cx, -wy);
+            }
+
+            if (state.textStyle === 'outline') {
+              ctx.lineWidth = Math.max(1, state.strokeWidth * baseScale);
+              ctx.strokeStyle = tok.accent ? state.accentColor : state.styleColor;
+              ctx.strokeText(displayText, x, wy);
+            } else if (state.textStyle === 'stroke-fill') {
+              ctx.lineWidth = Math.max(2, state.strokeWidth * 2 * baseScale);
+              ctx.strokeStyle = state.styleColor;
+              ctx.strokeText(displayText, x, wy);
+              ctx.fillStyle = fillCol;
+              ctx.fillText(displayText, x, wy);
+            } else {
+              ctx.fillStyle = fillCol;
+              ctx.fillText(displayText, x, wy);
+            }
+            ctx.restore();
+          }
+
+          x += tok.width + spaceWidth;
+        }
+      }
+
+      ctx.restore();
+    }
+
+    function updatePreviewCanvasSize() {
+      const { width, height } = getOutputDimensions();
+      // Keep preview crisp without dragging 4K on every slider tick
+      const maxPreviewDim = 1080;
+      const scale = Math.min(1, maxPreviewDim / Math.max(width, height));
+      previewCanvas.width = Math.round(width * scale);
+      previewCanvas.height = Math.round(height * scale);
+
+      if (state.ratio === '9:16') {
+        canvasWrapper.style.aspectRatio = '9 / 16';
+        canvasWrapper.style.width = 'auto';
+        canvasWrapper.style.height = '58vh';
+      } else {
+        canvasWrapper.style.aspectRatio = '16 / 9';
+        canvasWrapper.style.width = '100%';
+        canvasWrapper.style.height = 'auto';
+      }
+
+      document.getElementById('headerSpecsBadge').textContent = `${width}×${height} · ${state.fps}fps`;
+    }
+
+    function drawPreview() {
+      renderFrame(previewCtx, previewCanvas.width, previewCanvas.height, state.currentTimeMs);
+    }
+
+    // Playback Loop
+    function tick(ts) {
+      if (!state.isPlaying) return;
+      if (!state.lastFrameTs) state.lastFrameTs = ts;
+      const dt = ts - state.lastFrameTs;
+      state.lastFrameTs = ts;
+
+      state.currentTimeMs += dt;
+      if (state.currentTimeMs >= state.totalDurationMs) {
+        state.currentTimeMs = 0;
+        state.isPlaying = false;
+        updatePlayButton();
+      }
+      drawPreview();
+      updateTransportUI();
+
+      if (state.isPlaying) {
+        state.rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    function updatePlayButton() {
+      const icon = document.getElementById('playIcon');
+      if (state.isPlaying) {
+        icon.setAttribute('data-lucide', 'pause');
+        icon.classList.remove('ml-0.5');
+      } else {
+        icon.setAttribute('data-lucide', 'play');
+        icon.classList.add('ml-0.5');
+      }
+      lucide.createIcons();
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    }
+
+    function togglePlay() {
+      if (state.isPlaying) {
+        state.isPlaying = false;
+        cancelAnimationFrame(state.rafId);
+      } else {
+        if (state.currentTimeMs >= state.totalDurationMs - 20) {
+          state.currentTimeMs = 0;
+        }
+        state.isPlaying = true;
+        state.lastFrameTs = 0;
+        state.rafId = requestAnimationFrame(tick);
+      }
+      updatePlayButton();
+    }
+
+    // Encoder Capability Check
+    async function pickSupportedCodec(width, height, bitrate, fps) {
+      if (!('VideoEncoder' in window) || typeof Mp4Muxer === 'undefined') {
+        return null;
+      }
+      const candidates = [
+        'avc1.4d0034', // Main 5.2 (up to 4K)
+        'avc1.640034', // High 5.2
+        'avc1.4d002a', // Main 4.2 (1080p60)
+        'avc1.42002a', // Baseline 4.2
+        'avc1.42001f'  // Baseline 3.1
+      ];
+      for (const codec of candidates) {
+        try {
+          const res = await VideoEncoder.isConfigSupported({
+            codec,
+            width,
+            height,
+            bitrate,
+            framerate: fps
+          });
+          if (res.supported) return codec;
+        } catch (e) {
+          // try next
+        }
+      }
+      return null;
+    }
+
+    async function refreshEncoderBadge() {
+      const { width, height } = getOutputDimensions();
+      const codec = await pickSupportedCodec(width, height, state.bitrate, state.fps);
+      const titleEl = document.getElementById('encoderTitle');
+      const descEl = document.getElementById('encoderDesc');
+      if (codec) {
+        titleEl.textContent = `Hardware H.264 MP4 Ready (${codec})`;
+        descEl.textContent = `Fast, frame-accurate ${width}×${height} @ ${state.fps}fps export via WebCodecs.`;
+      } else {
+        titleEl.textContent = 'Standard Browser Recorder Fallback';
+        descEl.textContent = `Exports in real-time using MediaRecorder (${MediaRecorder.isTypeSupported('video/mp4') ? 'MP4' : 'WebM'}).`;
+      }
+    }
+
+    // Export Pipeline
+    async function startExport() {
+      if (state.isPlaying) togglePlay();
+      state.exportCancelled = false;
+
+      const modal = document.getElementById('exportModal');
+      const progressView = document.getElementById('exportProgressView');
+      const doneView = document.getElementById('exportDoneView');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalCloseBtn = document.getElementById('modalCloseBtn');
+      const progressBar = document.getElementById('exportProgressBar');
+      const statusText = document.getElementById('exportStatusText');
+      const percentText = document.getElementById('exportPercentText');
+
+      modal.classList.remove('hidden');
+      progressView.classList.remove('hidden');
+      doneView.classList.add('hidden');
+      modalCloseBtn.classList.add('hidden');
+      modalTitle.textContent = 'Rendering Video...';
+      progressBar.style.width = '0%';
+      percentText.textContent = '0%';
+
+      const { width, height } = getOutputDimensions();
+      const exportCanvas = document.createElement('canvas');
+      exportCanvas.width = width;
+      exportCanvas.height = height;
+      const exportCtx = exportCanvas.getContext('2d');
+
+      // Wait for fonts
+      try { await document.fonts.ready; } catch (e) {}
+
+      const codec = await pickSupportedCodec(width, height, state.bitrate, state.fps);
+      let blob = null;
+      let ext = 'mp4';
+
+      try {
+        if (codec) {
+          // Fast deterministic WebCodecs + Mp4Muxer
+          const totalFrames = Math.max(1, Math.ceil((state.totalDurationMs / 1000) * state.fps));
+          const frameDurationUs = Math.round(1_000_000 / state.fps);
+
+          const muxer = new Mp4Muxer.Muxer({
+            target: new Mp4Muxer.ArrayBufferTarget(),
+            video: {
+              codec: 'avc',
+              width,
+              height
+            },
+            fastStart: 'in-memory'
+          });
+
+          let encoderError = null;
+          const encoder = new VideoEncoder({
+            output: (chunk, meta) => muxer.addVideoChunk(chunk, meta),
+            error: (err) => { encoderError = err; }
+          });
+
+          encoder.configure({
+            codec,
+            width,
+            height,
+            bitrate: state.bitrate,
+            framerate: state.fps
+          });
+
+          for (let f = 0; f < totalFrames; f++) {
+            if (state.exportCancelled) {
+              encoder.close();
+              modal.classList.add('hidden');
+              return;
+            }
+            if (encoderError) throw encoderError;
+
+            const tMs = (f / state.fps) * 1000;
+            renderFrame(exportCtx, width, height, tMs);
+
+            const frame = new VideoFrame(exportCanvas, {
+              timestamp: f * frameDurationUs,
+              duration: frameDurationUs
+            });
+            const isKeyFrame = f % (state.fps * 2) === 0;
+            encoder.encode(frame, { keyFrame: isKeyFrame });
+            frame.close();
+
+            if (f % 4 === 0 || f === totalFrames - 1) {
+              const pct = Math.round(((f + 1) / totalFrames) * 100);
+              progressBar.style.width = `${pct}%`;
+              percentText.textContent = `${pct}%`;
+              statusText.textContent = `Frame ${f + 1} of ${totalFrames}`;
+              // Yield to UI
+              await new Promise((r) => setTimeout(r, 0));
+            }
+          }
+
+          statusText.textContent = 'Finalizing MP4 container...';
+          await encoder.flush();
+          encoder.close();
+          muxer.finalize();
+          blob = new Blob([muxer.target.buffer], { type: 'video/mp4' });
+          ext = 'mp4';
+        } else {
+          // Fallback: MediaRecorder real-time capture
+          const mime = MediaRecorder.isTypeSupported('video/mp4') ? 'video/mp4' : 'video/webm';
+          ext = mime === 'video/mp4' ? 'mp4' : 'webm';
+          const stream = exportCanvas.captureStream(state.fps);
+          const recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: state.bitrate });
+          const chunks = [];
+          recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+
+          const donePromise = new Promise((resolve) => {
+            recorder.onstop = () => resolve(new Blob(chunks, { type: mime }));
+          });
+
+          recorder.start(250);
+          const startTs = performance.now();
+          while (true) {
+            if (state.exportCancelled) {
+              recorder.stop();
+              modal.classList.add('hidden');
+              return;
+            }
+            const elapsed = performance.now() - startTs;
+            renderFrame(exportCtx, width, height, Math.min(elapsed, state.totalDurationMs));
+            const pct = Math.min(100, Math.round((elapsed / state.totalDurationMs) * 100));
+            progressBar.style.width = `${pct}%`;
+            percentText.textContent = `${pct}%`;
+            statusText.textContent = 'Recording stream... (keep tab open)';
+            if (elapsed >= state.totalDurationMs) break;
+            await new Promise((r) => requestAnimationFrame(r));
+          }
+          recorder.stop();
+          blob = await donePromise;
+        }
+
+        if (state.lastExportUrl) URL.revokeObjectURL(state.lastExportUrl);
+        state.lastExportUrl = URL.createObjectURL(blob);
+
+        const sizeMB = (blob.size / (1024 * 1024)).toFixed(2);
+        const filename = `sol-${state.ratio.replace(':', 'x')}-${state.resolution}p.${ext}`;
+
+        const videoPreview = document.getElementById('exportedVideoPreview');
+        videoPreview.src = state.lastExportUrl;
+
+        const dlBtn = document.getElementById('downloadLinkBtn');
+        dlBtn.href = state.lastExportUrl;
+        dlBtn.download = filename;
+
+        document.getElementById('exportFileMeta').textContent = `${width}×${height} · ${state.fps}fps · ${sizeMB} MB`;
+        modalTitle.textContent = 'Export Ready';
+        progressView.classList.add('hidden');
+        doneView.classList.remove('hidden');
+        modalCloseBtn.classList.remove('hidden');
+
+        // Trigger automatic download
+        dlBtn.click();
+      } catch (err) {
+        console.error(err);
+        modal.classList.add('hidden');
+        showToast('Export failed: ' + (err.message || 'Try 1080p or 30fps'));
+      }
+    }
+
+    // Event Wiring
+    function bindUI() {
+      // Tabs
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          document.querySelectorAll('.tab-btn').forEach((b) => {
+            b.classList.remove('bg-zinc-800', 'text-zinc-100');
+            b.classList.add('text-zinc-400');
+          });
+          btn.classList.add('bg-zinc-800', 'text-zinc-100');
+          btn.classList.remove('text-zinc-400');
+
+          document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
+          document.getElementById(`panel-${target}`).classList.remove('hidden');
+        });
+      });
+
+      // Script Input
+      scriptInput.value = state.script;
+      scriptInput.addEventListener('input', () => {
+        state.script = scriptInput.value;
+        rebuildTimeline();
+        drawPreview();
+      });
+
+      function setFontLang(lang, autoPickFirst = false) {
+        state.fontLang = lang;
+        document.querySelectorAll('.fontlang-btn').forEach((b) => {
+          const active = b.dataset.fontlang === lang;
+          b.classList.toggle('bg-zinc-800', active);
+          b.classList.toggle('text-zinc-100', active);
+          b.classList.toggle('text-zinc-400', !active);
+        });
+        const sel = document.getElementById('fontSelect');
+        const list = FONT_CATALOG[lang] || FONT_CATALOG.tamil;
+        sel.innerHTML = list.map((f) => `<option value="${f.value.replace(/"/g, '&quot;')}">${f.label}</option>`).join('');
+        if (autoPickFirst || !list.some((f) => f.value === state.fontFamily)) {
+          state.fontFamily = list[0].value;
+        }
+        sel.value = state.fontFamily;
+        ensureFontLoaded();
+      }
+
+      document.querySelectorAll('.fontlang-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setFontLang(btn.dataset.fontlang, true));
+      });
+      setFontLang(state.fontLang, false);
+
+      document.getElementById('sampleTamilBtn').addEventListener('click', () => {
+        scriptInput.value = SAMPLES.tamil;
+        state.script = SAMPLES.tamil;
+        state.currentTimeMs = 0;
+        setFontLang('tamil', true);
+        rebuildTimeline();
+        drawPreview();
+      });
+      document.getElementById('sampleEnglishBtn').addEventListener('click', () => {
+        scriptInput.value = SAMPLES.english;
+        state.script = SAMPLES.english;
+        state.currentTimeMs = 0;
+        setFontLang('english', true);
+        rebuildTimeline();
+        drawPreview();
+      });
+      document.getElementById('clearTextBtn').addEventListener('click', () => {
+        scriptInput.value = '';
+        state.script = '';
+        state.currentTimeMs = 0;
+        rebuildTimeline();
+        drawPreview();
+      });
+
+      // Mode & Transition
+      document.querySelectorAll('.mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.mode = btn.dataset.mode;
+          document.querySelectorAll('.mode-btn').forEach((b) => {
+            b.classList.remove('bg-zinc-800', 'text-zinc-100');
+            b.classList.add('text-zinc-400');
+          });
+          btn.classList.add('bg-zinc-800', 'text-zinc-100');
+          btn.classList.remove('text-zinc-400');
+          rebuildTimeline();
+          drawPreview();
+        });
+      });
+
+      document.querySelectorAll('.trans-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.transition = btn.dataset.transition;
+          document.querySelectorAll('.trans-btn').forEach((b) => {
+            b.classList.remove('bg-zinc-800', 'text-zinc-100');
+            b.classList.add('text-zinc-400');
+          });
+          btn.classList.add('bg-zinc-800', 'text-zinc-100');
+          btn.classList.remove('text-zinc-400');
+          drawPreview();
+        });
+      });
+
+      // Pacing sliders
+      document.getElementById('wpmSlider').addEventListener('input', (e) => {
+        state.wpm = Number(e.target.value);
+        document.getElementById('wpmVal').textContent = `${state.wpm} WPM`;
+        rebuildTimeline();
+        drawPreview();
+      });
+      document.getElementById('linePauseSlider').addEventListener('input', (e) => {
+        state.linePauseMs = Number(e.target.value);
+        document.getElementById('linePauseVal').textContent = `${state.linePauseMs} ms`;
+        rebuildTimeline();
+        drawPreview();
+      });
+      document.getElementById('stanzaPauseSlider').addEventListener('input', (e) => {
+        state.stanzaPauseMs = Number(e.target.value);
+        document.getElementById('stanzaPauseVal').textContent = `${state.stanzaPauseMs} ms`;
+        rebuildTimeline();
+        drawPreview();
+      });
+
+      // Typography
+      async function ensureFontLoaded() {
+        const specimen = document.getElementById('fontSpecimen');
+        if (specimen) {
+          specimen.style.fontFamily = state.fontFamily;
+          specimen.style.fontWeight = state.fontWeight;
+          specimen.style.fontStyle = state.italic ? 'italic' : 'normal';
+        }
+        const primary = state.fontFamily.split(',')[0].trim();
+        const prefix = state.italic ? 'italic ' : '';
+        try {
+          await Promise.allSettled([
+            document.fonts.load(`${prefix}${state.fontWeight} 48px ${primary}`),
+            document.fonts.load(`400 48px ${primary}`),
+            document.fonts.ready
+          ]);
+        } catch (e) {}
+        drawPreview();
+      }
+
+      document.getElementById('fontSelect').addEventListener('change', (e) => {
+        state.fontFamily = e.target.value;
+        ensureFontLoaded();
+      });
+      document.getElementById('weightSelect').addEventListener('change', (e) => {
+        state.fontWeight = e.target.value;
+        ensureFontLoaded();
+      });
+      const italicBtn = document.getElementById('italicToggleBtn');
+      italicBtn.addEventListener('click', () => {
+        state.italic = !state.italic;
+        italicBtn.setAttribute('aria-pressed', String(state.italic));
+        italicBtn.classList.toggle('bg-zinc-800', state.italic);
+        italicBtn.classList.toggle('text-zinc-100', state.italic);
+        italicBtn.classList.toggle('border-amber-400/70', state.italic);
+        italicBtn.classList.toggle('text-zinc-400', !state.italic);
+        ensureFontLoaded();
+      });
+
+      const styleControlsBox = document.getElementById('textStyleControls');
+      const strokeWidthRow = document.getElementById('strokeWidthRow');
+      const styleColorLabel = document.getElementById('styleColorLabel');
+      const styleColorPicker = document.getElementById('styleColorPicker');
+      const styleColorHex = document.getElementById('styleColorHex');
+
+      document.querySelectorAll('.tstyle-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.textStyle = btn.dataset.textstyle;
+          document.querySelectorAll('.tstyle-btn').forEach((b) => {
+            b.classList.remove('bg-zinc-800', 'text-zinc-100');
+            b.classList.add('text-zinc-400');
+          });
+          btn.classList.add('bg-zinc-800', 'text-zinc-100');
+          btn.classList.remove('text-zinc-400');
+
+          if (state.textStyle === 'fill') {
+            styleControlsBox.classList.add('hidden');
+          } else {
+            styleControlsBox.classList.remove('hidden');
+            const isBoxed = state.textStyle === 'boxed';
+            strokeWidthRow.classList.toggle('hidden', isBoxed);
+            styleColorLabel.textContent = isBoxed ? 'Box Fill Color' : 'Outline Color';
+          }
+          drawPreview();
+        });
+      });
+
+      document.getElementById('strokeWidthSlider').addEventListener('input', (e) => {
+        state.strokeWidth = Number(e.target.value);
+        document.getElementById('strokeWidthVal').textContent = `${state.strokeWidth} px`;
+        drawPreview();
+      });
+
+      styleColorPicker.addEventListener('input', (e) => {
+        state.styleColor = e.target.value;
+        styleColorHex.textContent = state.styleColor.toUpperCase();
+        drawPreview();
+      });
+      document.querySelectorAll('.align-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.align = btn.dataset.align;
+          document.querySelectorAll('.align-btn').forEach((b) => {
+            b.classList.remove('bg-zinc-800', 'text-zinc-100');
+            b.classList.add('text-zinc-400');
+          });
+          btn.classList.add('bg-zinc-800', 'text-zinc-100');
+          btn.classList.remove('text-zinc-400');
+          drawPreview();
+        });
+      });
+      document.getElementById('fontSizeSlider').addEventListener('input', (e) => {
+        state.fontSizePct = Number(e.target.value);
+        document.getElementById('fontSizeVal').textContent = `${state.fontSizePct}%`;
+        drawPreview();
+      });
+      document.getElementById('lineHeightSlider').addEventListener('input', (e) => {
+        state.lineHeight = Number(e.target.value);
+        document.getElementById('lineHeightVal').textContent = state.lineHeight.toFixed(2);
+        drawPreview();
+      });
+      document.getElementById('marginSlider').addEventListener('input', (e) => {
+        state.marginPct = Number(e.target.value);
+        document.getElementById('marginVal').textContent = `${state.marginPct}%`;
+        drawPreview();
+      });
+
+      // Colors & Presets
+      function syncColorInputs() {
+        document.getElementById('bgColorPicker').value = state.bgColor;
+        document.getElementById('bgHexText').textContent = state.bgColor.toUpperCase();
+        document.getElementById('textColorPicker').value = state.textColor;
+        document.getElementById('textHexText').textContent = state.textColor.toUpperCase();
+        document.getElementById('accentColorPicker').value = state.accentColor;
+        document.getElementById('accentHexText').textContent = state.accentColor.toUpperCase();
+        document.getElementById('bgColor2Picker').value = state.bgColor2;
+      }
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const p = PRESETS[btn.dataset.preset];
+          state.bgColor = p.bg;
+          state.textColor = p.text;
+          state.accentColor = p.accent;
+          state.bgColor2 = p.bg2;
+          document.querySelectorAll('.preset-btn').forEach((b) => {
+            b.classList.remove('border-amber-400/70');
+            b.classList.add('border-zinc-800');
+          });
+          btn.classList.add('border-amber-400/70');
+          btn.classList.remove('border-zinc-800');
+          syncColorInputs();
+          drawPreview();
+        });
+      });
+
+      document.getElementById('bgColorPicker').addEventListener('input', (e) => {
+        state.bgColor = e.target.value;
+        document.getElementById('bgHexText').textContent = state.bgColor.toUpperCase();
+        drawPreview();
+      });
+      document.getElementById('textColorPicker').addEventListener('input', (e) => {
+        state.textColor = e.target.value;
+        document.getElementById('textHexText').textContent = state.textColor.toUpperCase();
+        drawPreview();
+      });
+      document.getElementById('accentColorPicker').addEventListener('input', (e) => {
+        state.accentColor = e.target.value;
+        document.getElementById('accentHexText').textContent = state.accentColor.toUpperCase();
+        drawPreview();
+      });
+
+      // Gradient
+      const gradToggle = document.getElementById('gradientToggle');
+      const gradControls = document.getElementById('gradientControls');
+      gradToggle.addEventListener('click', () => {
+        state.useGradient = !state.useGradient;
+        gradToggle.setAttribute('aria-checked', String(state.useGradient));
+        gradToggle.classList.toggle('bg-amber-400', state.useGradient);
+        gradToggle.classList.toggle('bg-zinc-800', !state.useGradient);
+        const knob = gradToggle.querySelector('span');
+        knob.classList.toggle('translate-x-5', state.useGradient);
+        knob.classList.toggle('bg-zinc-950', state.useGradient);
+        knob.classList.toggle('bg-zinc-400', !state.useGradient);
+        gradControls.classList.toggle('hidden', !state.useGradient);
+        drawPreview();
+      });
+      document.getElementById('bgColor2Picker').addEventListener('input', (e) => {
+        state.bgColor2 = e.target.value;
+        drawPreview();
+      });
+      document.getElementById('gradAngleSlider').addEventListener('input', (e) => {
+        state.gradAngle = Number(e.target.value);
+        document.getElementById('gradAngleVal').textContent = `${state.gradAngle}°`;
+        drawPreview();
+      });
+
+      // Background Image Upload
+      const bgImgInput = document.getElementById('bgImageInput');
+      const removeImgBtn = document.getElementById('removeBgImageBtn');
+      const bgImgControls = document.getElementById('bgImageControls');
+      bgImgInput.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            state.bgImage = img;
+            removeImgBtn.classList.remove('hidden');
+            bgImgControls.classList.remove('hidden');
+            drawPreview();
+            showToast('Background image added');
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+      removeImgBtn.addEventListener('click', () => {
+        state.bgImage = null;
+        bgImgInput.value = '';
+        removeImgBtn.classList.add('hidden');
+        bgImgControls.classList.add('hidden');
+        drawPreview();
+      });
+      document.getElementById('imgBlurSlider').addEventListener('input', (e) => {
+        state.imgBlur = Number(e.target.value);
+        document.getElementById('imgBlurVal').textContent = `${state.imgBlur} px`;
+        drawPreview();
+      });
+      document.getElementById('imgDimSlider').addEventListener('input', (e) => {
+        state.imgDim = Number(e.target.value);
+        document.getElementById('imgDimVal').textContent = `${state.imgDim}%`;
+        drawPreview();
+      });
+
+      // Orientation & Quality
+      function setRatio(ratio) {
+        state.ratio = ratio;
+        const h916 = document.getElementById('hdrRatio916');
+        const h169 = document.getElementById('hdrRatio169');
+        if (ratio === '9:16') {
+          h916.classList.add('bg-zinc-100', 'text-zinc-950');
+          h916.classList.remove('text-zinc-400');
+          h169.classList.remove('bg-zinc-100', 'text-zinc-950');
+          h169.classList.add('text-zinc-400');
+        } else {
+          h169.classList.add('bg-zinc-100', 'text-zinc-950');
+          h169.classList.remove('text-zinc-400');
+          h916.classList.remove('bg-zinc-100', 'text-zinc-950');
+          h916.classList.add('text-zinc-400');
+        }
+        document.querySelectorAll('.ratio-btn').forEach((b) => {
+          const active = b.dataset.ratio === ratio;
+          b.classList.toggle('border-amber-400/70', active);
+          b.classList.toggle('text-zinc-100', active);
+          b.classList.toggle('border-zinc-800', !active);
+          b.classList.toggle('text-zinc-400', !active);
+        });
+        updatePreviewCanvasSize();
+        drawPreview();
+        refreshEncoderBadge();
+      }
+
+      document.getElementById('hdrRatio916').addEventListener('click', () => setRatio('9:16'));
+      document.getElementById('hdrRatio169').addEventListener('click', () => setRatio('16:9'));
+      document.querySelectorAll('.ratio-btn').forEach((b) => {
+        b.addEventListener('click', () => setRatio(b.dataset.ratio));
+      });
+
+      document.querySelectorAll('.res-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          state.resolution = Number(b.dataset.res);
+          document.querySelectorAll('.res-btn').forEach((x) => {
+            x.classList.remove('bg-zinc-800', 'text-zinc-100');
+            x.classList.add('text-zinc-400');
+          });
+          b.classList.add('bg-zinc-800', 'text-zinc-100');
+          b.classList.remove('text-zinc-400');
+          updatePreviewCanvasSize();
+          drawPreview();
+          refreshEncoderBadge();
+        });
+      });
+
+      document.querySelectorAll('.fps-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          state.fps = Number(b.dataset.fps);
+          document.querySelectorAll('.fps-btn').forEach((x) => {
+            x.classList.remove('bg-zinc-800', 'text-zinc-100');
+            x.classList.add('text-zinc-400');
+          });
+          b.classList.add('bg-zinc-800', 'text-zinc-100');
+          b.classList.remove('text-zinc-400');
+          updatePreviewCanvasSize();
+          refreshEncoderBadge();
+        });
+      });
+
+      document.getElementById('bitrateSelect').addEventListener('change', (e) => {
+        state.bitrate = Number(e.target.value);
+        refreshEncoderBadge();
+      });
+
+      // Transport
+      playPauseBtn.addEventListener('click', togglePlay);
+      document.getElementById('restartBtn').addEventListener('click', () => {
+        state.currentTimeMs = 0;
+        updateTransportUI();
+        drawPreview();
+      });
+      timelineSlider.addEventListener('input', (e) => {
+        const pct = Number(e.target.value) / 1000;
+        state.currentTimeMs = pct * state.totalDurationMs;
+        updateTransportUI();
+        drawPreview();
+      });
+
+      // Export Triggers
+      document.getElementById('headerExportBtn').addEventListener('click', startExport);
+      document.getElementById('panelExportBtn').addEventListener('click', startExport);
+      document.getElementById('cancelExportBtn').addEventListener('click', () => {
+        state.exportCancelled = true;
+      });
+      document.getElementById('modalCloseBtn').addEventListener('click', () => {
+        document.getElementById('exportModal').classList.add('hidden');
+      });
+      document.getElementById('doneCloseBtn').addEventListener('click', () => {
+        document.getElementById('exportModal').classList.add('hidden');
+      });
+    }
+
+    // Init
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      bindUI();
+      updatePreviewCanvasSize();
+      rebuildTimeline();
+      drawPreview();
+      refreshEncoderBadge();
+      document.fonts.ready.then(() => drawPreview());
+    });
+  </script>
+</body>
+</html>
