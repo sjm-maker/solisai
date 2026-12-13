@@ -76,11 +76,18 @@
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="font-bold text-sm sm:text-base tracking-tight truncate">SOL Studio</h1>
-            <span id="headerSpecsBadge" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-zinc-900 border border-zinc-800 text-zinc-400">
+            <span id="headerSpecsBadge" class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-zinc-900 border border-zinc-800 text-zinc-400">
               1080×1920 · 30fps
+            </span>
+            <span id="saveStatusBadge" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-zinc-900/80 border border-zinc-800 text-zinc-400">
+              Saved
             </span>
           </div>
         </div>
+        <button id="openHubBtn" type="button" class="ml-1 px-2.5 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-medium text-zinc-300 transition flex items-center gap-1.5 shrink-0">
+          <i data-lucide="folder-open" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Projects</span>
+        </button>
       </div>
 
       <!-- Quick Orientation Toggle + Export -->
@@ -226,6 +233,14 @@
                 <span id="stanzaPauseVal" class="font-mono text-zinc-400">900 ms</span>
               </div>
               <input id="stanzaPauseSlider" type="range" min="200" max="2500" step="100" value="900" class="w-full" />
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs">
+                <span class="text-zinc-300 font-medium">Last Frame Hold (Freeze)</span>
+                <span id="endHoldVal" class="font-mono text-amber-300">1.5 s</span>
+              </div>
+              <input id="endHoldSlider" type="range" min="0" max="5000" step="250" value="1500" class="w-full" />
             </div>
           </div>
         </div>
@@ -434,6 +449,53 @@
               </div>
             </div>
           </div>
+
+          <!-- Overlay Image Layer (Texture / Grain / Frame) -->
+          <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-3 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-medium text-zinc-200">Overlay Image (Blend Layer)</span>
+              <div class="flex items-center gap-1.5">
+                <label class="px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-100 cursor-pointer transition flex items-center gap-1.5">
+                  <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                  <span>Choose Overlay</span>
+                  <input id="overlayImageInput" type="file" accept="image/*" class="hidden" />
+                </label>
+                <button id="removeOverlayImageBtn" type="button" class="hidden px-2 py-1.5 rounded-lg bg-red-950/60 hover:bg-red-900/60 text-xs font-medium text-red-300 transition">
+                  Remove
+                </button>
+              </div>
+            </div>
+
+            <div id="overlayImageControls" class="hidden space-y-2.5 pt-1">
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs">
+                  <span class="text-zinc-400">Overlay Opacity</span>
+                  <span id="overlayOpacityVal" class="font-mono text-zinc-300">35%</span>
+                </div>
+                <input id="overlayOpacitySlider" type="range" min="0" max="100" step="2" value="35" class="w-full" />
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="space-y-1">
+                  <span class="text-[11px] text-zinc-400 block">Blend Mode</span>
+                  <select id="overlayBlendSelect" class="w-full rounded-lg bg-zinc-900 border border-zinc-800 px-2 py-1.5 text-xs text-zinc-100 focus:outline-none">
+                    <option value="screen">Screen (Light Leaks)</option>
+                    <option value="overlay">Overlay (Contrast)</option>
+                    <option value="soft-light">Soft Light (Subtle)</option>
+                    <option value="multiply">Multiply (Paper/Grain)</option>
+                    <option value="lighten">Lighten</option>
+                    <option value="darken">Darken</option>
+                    <option value="source-over">Normal</option>
+                  </select>
+                </div>
+                <div class="space-y-1">
+                  <span class="text-[11px] text-zinc-400 block">Layer Position</span>
+                  <button id="overlayLayerBtn" type="button" class="w-full rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 px-2 py-1.5 text-xs font-medium text-zinc-200 transition">
+                    Above Text
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- TAB 4: QUALITY & EXPORT -->
@@ -540,6 +602,107 @@
     </div>
   </div>
 
+  <!-- First-Run Onboarding Modal -->
+  <div id="onboardingModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-zinc-900 border border-zinc-800 p-6 space-y-5 shadow-2xl">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-zinc-100 text-zinc-950 flex items-center justify-center font-extrabold text-base shrink-0">சொ</div>
+        <div>
+          <h2 class="font-bold text-lg text-zinc-100 leading-tight">Welcome to SOL Studio</h2>
+          <p class="text-xs text-zinc-400">Minimalist Tamil & English typography videos</p>
+        </div>
+      </div>
+
+      <div class="space-y-3 text-xs text-zinc-300">
+        <div class="flex items-start gap-3 rounded-xl bg-zinc-950/80 border border-zinc-800/80 p-3">
+          <span class="w-6 h-6 rounded-full bg-amber-400/20 text-amber-300 font-bold flex items-center justify-center shrink-0">1</span>
+          <div>
+            <div class="font-semibold text-zinc-100">Write or Paste Your Words</div>
+            <div class="text-zinc-400 mt-0.5">Each line becomes a beat. Wrap <code class="text-amber-300">*words*</code> in asterisks to highlight them, and add blank lines for stanza pauses.</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 rounded-xl bg-zinc-950/80 border border-zinc-800/80 p-3">
+          <span class="w-6 h-6 rounded-full bg-amber-400/20 text-amber-300 font-bold flex items-center justify-center shrink-0">2</span>
+          <div>
+            <div class="font-semibold text-zinc-100">Style Fonts, Motion & Layers</div>
+            <div class="text-zinc-400 mt-0.5">Pick Tamil or English fonts, Outline/Boxed styles, Word Reveal or Typewriter motion, plus background and blend-mode overlay images.</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 rounded-xl bg-zinc-950/80 border border-zinc-800/80 p-3">
+          <span class="w-6 h-6 rounded-full bg-amber-400/20 text-amber-300 font-bold flex items-center justify-center shrink-0">3</span>
+          <div>
+            <div class="font-semibold text-zinc-100">Saved Locally & Exported to MP4</div>
+            <div class="text-zinc-400 mt-0.5">Projects auto-save privately on your device so you can revisit and export in 9:16 or 16:9 up to 4K/60fps anytime.</div>
+          </div>
+        </div>
+      </div>
+
+      <button id="onboardingDoneBtn" type="button" class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold text-sm transition">
+        Get Started
+      </button>
+    </div>
+  </div>
+
+  <!-- Start Hub / Project Launcher Modal -->
+  <div id="hubModal" class="hidden fixed inset-0 z-40 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-2xl bg-zinc-900 border border-zinc-800 p-5 sm:p-6 space-y-5 shadow-2xl max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-zinc-100 text-zinc-950 flex items-center justify-center font-extrabold text-sm">சொ</div>
+          <div>
+            <h2 class="font-bold text-base text-zinc-100">SOL Studio Projects</h2>
+            <p class="text-[11px] text-zinc-400">Stored locally on this device</p>
+          </div>
+        </div>
+        <button id="hubCloseBtn" type="button" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition" aria-label="Close">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- 2 Primary Action Buttons -->
+      <div class="grid grid-cols-2 gap-3">
+        <button id="hubNewProjectBtn" type="button" class="py-3.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold text-sm transition flex items-center justify-center gap-2 shadow-sm">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i>
+          <span>Start New Project</span>
+        </button>
+        <button id="hubOpenProjectBtn" type="button" class="py-3.5 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-100 font-bold text-sm transition flex items-center justify-center gap-2 border border-zinc-700">
+          <i data-lucide="folder-open" class="w-4 h-4"></i>
+          <span>Open Project</span>
+        </button>
+      </div>
+
+      <!-- Saved Projects List -->
+      <div id="hubProjectsList" class="flex-1 overflow-y-auto space-y-2 min-h-[140px] max-h-[42vh] pr-1"></div>
+
+      <!-- Footer: Clear Cache & Storage -->
+      <div class="pt-3 border-t border-zinc-800 flex items-center justify-between gap-2">
+        <span id="storageCountLabel" class="text-[11px] text-zinc-400">0 saved projects</span>
+        <button id="hubClearStorageBtn" type="button" class="px-3 py-1.5 rounded-lg bg-red-950/60 hover:bg-red-900/70 border border-red-900/50 text-xs font-semibold text-red-300 transition flex items-center gap-1.5">
+          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          <span>Clear Cache & Storage</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clear Storage Confirmation Modal -->
+  <div id="confirmClearModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-zinc-900 border border-zinc-800 p-5 space-y-4 shadow-2xl">
+      <h3 class="font-bold text-base text-zinc-100">Clear Cache & Storage?</h3>
+      <p class="text-xs text-zinc-400 leading-relaxed">
+        This will permanently delete all locally saved projects, uploaded images, and cached offline files on this device.
+      </p>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="cancelClearBtn" type="button" class="py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-200 transition">
+          Cancel
+        </button>
+        <button id="confirmClearBtn" type="button" class="py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-xs font-bold text-white transition">
+          Yes, Clear All
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-zinc-800 border border-zinc-700 text-xs font-medium text-zinc-100 shadow-xl"></div>
 
@@ -585,6 +748,7 @@
       wpm: 125,
       linePauseMs: 350,
       stanzaPauseMs: 900,
+      endHoldMs: 1500,
       fontLang: 'tamil',
       fontFamily: "'Noto Sans Tamil', 'Inter', sans-serif",
       fontWeight: '700',
@@ -602,9 +766,16 @@
       useGradient: false,
       bgColor2: '#1E1B4B',
       gradAngle: 145,
+      projectId: null,
       bgImage: null,
+      bgImageDataUrl: null,
       imgBlur: 4,
       imgDim: 55,
+      overlayImage: null,
+      overlayImageDataUrl: null,
+      overlayOpacity: 35,
+      overlayBlend: 'screen',
+      overlayAboveText: true,
       ratio: '9:16',         // '9:16' | '16:9'
       resolution: 1080,      // 720 | 1080 | 2160
       fps: 30,               // 24 | 30 | 60
@@ -720,7 +891,9 @@
         });
         cursorMs = 2500;
       } else {
-        cursorMs += 600; // clean ending hold
+        const lastBeat = beats[beats.length - 1];
+        lastBeat.endMs += state.endHoldMs;
+        cursorMs = lastBeat.endMs;
       }
 
       state.beats = beats;
@@ -862,6 +1035,10 @@
         }
       }
 
+      if (!state.overlayAboveText) {
+        drawOverlayLayer(ctx, width, height);
+      }
+
       // 3. Active Beat & Transition
       const beatIdx = findActiveBeatIndex(timeMs);
       if (beatIdx < 0) {
@@ -892,7 +1069,7 @@
           } else if (state.transition === 'blur') {
             beatBlur = (1 - ease) * 10;
           }
-        } else if (remaining < fadeMs) {
+        } else if (remaining < fadeMs && !(beatIdx === state.beats.length - 1 && state.endHoldMs > 0)) {
           const outT = Math.max(0, remaining / fadeMs);
           alpha = outT;
           if (state.transition === 'blur') {
@@ -1045,6 +1222,36 @@
         }
       }
 
+      if (state.overlayAboveText) {
+        drawOverlayLayer(ctx, width, height);
+      }
+
+      ctx.restore();
+    }
+
+    function drawOverlayLayer(ctx, width, height) {
+      if (!state.overlayImage || !state.overlayImage.complete || state.overlayImage.naturalWidth === 0 || state.overlayOpacity <= 0) {
+        return;
+      }
+      const img = state.overlayImage;
+      const imgRatio = img.naturalWidth / img.naturalHeight;
+      const canvasRatio = width / height;
+      let drawW, drawH, drawX, drawY;
+      if (imgRatio > canvasRatio) {
+        drawH = height;
+        drawW = height * imgRatio;
+        drawX = (width - drawW) / 2;
+        drawY = 0;
+      } else {
+        drawW = width;
+        drawH = width / imgRatio;
+        drawX = 0;
+        drawY = (height - drawH) / 2;
+      }
+      ctx.save();
+      ctx.globalAlpha = state.overlayOpacity / 100;
+      ctx.globalCompositeOperation = state.overlayBlend || 'screen';
+      ctx.drawImage(img, drawX, drawY, drawW, drawH);
       ctx.restore();
     }
 
@@ -1449,6 +1656,12 @@
         rebuildTimeline();
         drawPreview();
       });
+      document.getElementById('endHoldSlider').addEventListener('input', (e) => {
+        state.endHoldMs = Number(e.target.value);
+        document.getElementById('endHoldVal').textContent = state.endHoldMs === 0 ? 'Off' : `${(state.endHoldMs / 1000).toFixed(2).replace(/\.00$/, '.0')} s`;
+        rebuildTimeline();
+        drawPreview();
+      });
 
       // Typography
       async function ensureFontLoaded() {
@@ -1638,9 +1851,11 @@
           const img = new Image();
           img.onload = () => {
             state.bgImage = img;
+            state.bgImageDataUrl = ev.target.result;
             removeImgBtn.classList.remove('hidden');
             bgImgControls.classList.remove('hidden');
             drawPreview();
+            scheduleAutoSave();
             showToast('Background image added');
           };
           img.src = ev.target.result;
@@ -1649,10 +1864,68 @@
       });
       removeImgBtn.addEventListener('click', () => {
         state.bgImage = null;
+        state.bgImageDataUrl = null;
         bgImgInput.value = '';
         removeImgBtn.classList.add('hidden');
         bgImgControls.classList.add('hidden');
         drawPreview();
+        scheduleAutoSave();
+      });
+
+      // Overlay Image Upload & Blend Controls
+      const overlayImgInput = document.getElementById('overlayImageInput');
+      const removeOverlayBtn = document.getElementById('removeOverlayImageBtn');
+      const overlayControls = document.getElementById('overlayImageControls');
+      const overlayLayerBtn = document.getElementById('overlayLayerBtn');
+
+      overlayImgInput.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            state.overlayImage = img;
+            state.overlayImageDataUrl = ev.target.result;
+            removeOverlayBtn.classList.remove('hidden');
+            overlayControls.classList.remove('hidden');
+            drawPreview();
+            scheduleAutoSave();
+            showToast('Overlay layer added');
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      removeOverlayBtn.addEventListener('click', () => {
+        state.overlayImage = null;
+        state.overlayImageDataUrl = null;
+        overlayImgInput.value = '';
+        removeOverlayBtn.classList.add('hidden');
+        overlayControls.classList.add('hidden');
+        drawPreview();
+        scheduleAutoSave();
+      });
+
+      document.getElementById('overlayOpacitySlider').addEventListener('input', (e) => {
+        state.overlayOpacity = Number(e.target.value);
+        document.getElementById('overlayOpacityVal').textContent = `${state.overlayOpacity}%`;
+        drawPreview();
+        scheduleAutoSave();
+      });
+
+      document.getElementById('overlayBlendSelect').addEventListener('change', (e) => {
+        state.overlayBlend = e.target.value;
+        drawPreview();
+        scheduleAutoSave();
+      });
+
+      overlayLayerBtn.addEventListener('click', () => {
+        state.overlayAboveText = !state.overlayAboveText;
+        overlayLayerBtn.textContent = state.overlayAboveText ? 'Above Text' : 'Below Text';
+        drawPreview();
+        scheduleAutoSave();
       });
       document.getElementById('imgBlurSlider').addEventListener('input', (e) => {
         state.imgBlur = Number(e.target.value);
@@ -1761,10 +2034,344 @@
       });
     }
 
+    // ---------------- Local Project Storage (IndexedDB) ----------------
+    const DB_NAME = 'sol_studio_db';
+    const STORE_NAME = 'projects';
+    let autoSaveTimer = null;
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) return reject(new Error('IndexedDB unavailable'));
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveProjectToDB() {
+      if (!state.projectId) {
+        state.projectId = 'proj_' + Date.now();
+      }
+      const firstLine = (state.script.split('\n').find((l) => l.trim()) || 'Untitled Project').replace(/\*/g, '').trim();
+      const title = firstLine.slice(0, 42);
+      const record = {
+        id: state.projectId,
+        title,
+        updatedAt: Date.now(),
+        settings: {
+          script: state.script,
+          mode: state.mode,
+          transition: state.transition,
+          wpm: state.wpm,
+          linePauseMs: state.linePauseMs,
+          stanzaPauseMs: state.stanzaPauseMs,
+          endHoldMs: state.endHoldMs,
+          fontLang: state.fontLang,
+          fontFamily: state.fontFamily,
+          fontWeight: state.fontWeight,
+          italic: state.italic,
+          textStyle: state.textStyle,
+          strokeWidth: state.strokeWidth,
+          styleColor: state.styleColor,
+          fontSizePct: state.fontSizePct,
+          lineHeight: state.lineHeight,
+          align: state.align,
+          marginPct: state.marginPct,
+          bgColor: state.bgColor,
+          textColor: state.textColor,
+          accentColor: state.accentColor,
+          useGradient: state.useGradient,
+          bgColor2: state.bgColor2,
+          gradAngle: state.gradAngle,
+          imgBlur: state.imgBlur,
+          imgDim: state.imgDim,
+          overlayOpacity: state.overlayOpacity,
+          overlayBlend: state.overlayBlend,
+          overlayAboveText: state.overlayAboveText,
+          ratio: state.ratio,
+          resolution: state.resolution,
+          fps: state.fps,
+          bitrate: state.bitrate
+        },
+        bgImageDataUrl: state.bgImageDataUrl || null,
+        overlayImageDataUrl: state.overlayImageDataUrl || null
+      };
+      try {
+        const db = await openDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).put(record);
+          tx.oncomplete = resolve;
+          tx.onerror = () => reject(tx.error);
+        });
+        const badge = document.getElementById('saveStatusBadge');
+        if (badge) badge.textContent = 'Saved';
+      } catch (e) {}
+    }
+
+    function scheduleAutoSave() {
+      const badge = document.getElementById('saveStatusBadge');
+      if (badge) badge.textContent = 'Saving...';
+      clearTimeout(autoSaveTimer);
+      autoSaveTimer = setTimeout(() => { saveProjectToDB(); }, 700);
+    }
+
+    async function listProjectsFromDB() {
+      try {
+        const db = await openDB();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const req = tx.objectStore(STORE_NAME).getAll();
+          req.onsuccess = () => {
+            const items = (req.result || []).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+            resolve(items);
+          };
+          req.onerror = () => reject(req.error);
+        });
+      } catch (e) {
+        return [];
+      }
+    }
+
+    async function deleteProjectFromDB(id) {
+      try {
+        const db = await openDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).delete(id);
+          tx.oncomplete = resolve;
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (e) {}
+    }
+
+    function loadImageFromDataUrl(dataUrl) {
+      return new Promise((resolve) => {
+        if (!dataUrl) return resolve(null);
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = dataUrl;
+      });
+    }
+
+    async function applyProject(proj) {
+      const st = proj.settings || {};
+      state.projectId = proj.id;
+      Object.assign(state, st);
+      state.currentTimeMs = 0;
+
+      // Sync UI elements
+      scriptInput.value = state.script || '';
+      document.getElementById('wpmSlider').value = state.wpm;
+      document.getElementById('wpmVal').textContent = `${state.wpm} WPM`;
+      document.getElementById('linePauseSlider').value = state.linePauseMs;
+      document.getElementById('linePauseVal').textContent = `${state.linePauseMs} ms`;
+      document.getElementById('stanzaPauseSlider').value = state.stanzaPauseMs;
+      document.getElementById('stanzaPauseVal').textContent = `${state.stanzaPauseMs} ms`;
+      document.getElementById('endHoldSlider').value = state.endHoldMs;
+      document.getElementById('endHoldVal').textContent = state.endHoldMs === 0 ? 'Off' : `${(state.endHoldMs / 1000).toFixed(2).replace(/\.00$/, '.0')} s`;
+
+      document.getElementById('weightSelect').value = state.fontWeight;
+      document.getElementById('fontSizeSlider').value = state.fontSizePct;
+      document.getElementById('fontSizeVal').textContent = `${state.fontSizePct}%`;
+      document.getElementById('lineHeightSlider').value = state.lineHeight;
+      document.getElementById('lineHeightVal').textContent = Number(state.lineHeight).toFixed(2);
+      document.getElementById('marginSlider').value = state.marginPct;
+      document.getElementById('marginVal').textContent = `${state.marginPct}%`;
+
+      document.getElementById('bgColorPicker').value = state.bgColor;
+      document.getElementById('bgHexText').textContent = state.bgColor.toUpperCase();
+      document.getElementById('textColorPicker').value = state.textColor;
+      document.getElementById('textHexText').textContent = state.textColor.toUpperCase();
+      document.getElementById('accentColorPicker').value = state.accentColor;
+      document.getElementById('accentHexText').textContent = state.accentColor.toUpperCase();
+      document.getElementById('bgColor2Picker').value = state.bgColor2;
+
+      // Load images
+      state.bgImageDataUrl = proj.bgImageDataUrl || null;
+      state.bgImage = await loadImageFromDataUrl(state.bgImageDataUrl);
+      document.getElementById('removeBgImageBtn').classList.toggle('hidden', !state.bgImage);
+      document.getElementById('bgImageControls').classList.toggle('hidden', !state.bgImage);
+
+      state.overlayImageDataUrl = proj.overlayImageDataUrl || null;
+      state.overlayImage = await loadImageFromDataUrl(state.overlayImageDataUrl);
+      document.getElementById('removeOverlayImageBtn').classList.toggle('hidden', !state.overlayImage);
+      document.getElementById('overlayImageControls').classList.toggle('hidden', !state.overlayImage);
+      document.getElementById('overlayOpacitySlider').value = state.overlayOpacity;
+      document.getElementById('overlayOpacityVal').textContent = `${state.overlayOpacity}%`;
+      document.getElementById('overlayBlendSelect').value = state.overlayBlend;
+      document.getElementById('overlayLayerBtn').textContent = state.overlayAboveText ? 'Above Text' : 'Below Text';
+
+      // Trigger button active states
+      document.querySelectorAll('.mode-btn').forEach((b) => {
+        const active = b.dataset.mode === state.mode;
+        b.classList.toggle('bg-zinc-800', active);
+        b.classList.toggle('text-zinc-100', active);
+        b.classList.toggle('text-zinc-400', !active);
+      });
+      document.querySelectorAll('.trans-btn').forEach((b) => {
+        const active = b.dataset.transition === state.transition;
+        b.classList.toggle('bg-zinc-800', active);
+        b.classList.toggle('text-zinc-100', active);
+        b.classList.toggle('text-zinc-400', !active);
+      });
+
+      const hdr916 = document.getElementById('hdrRatio916');
+      const hdr169 = document.getElementById('hdrRatio169');
+      if (state.ratio === '9:16') { hdr916.click(); } else { hdr169.click(); }
+
+      updatePreviewCanvasSize();
+      rebuildTimeline();
+      drawPreview();
+    }
+
+    async function renderHubList() {
+      const listEl = document.getElementById('hubProjectsList');
+      const countEl = document.getElementById('storageCountLabel');
+      const projects = await listProjectsFromDB();
+      countEl.textContent = `${projects.length} saved project${projects.length === 1 ? '' : 's'}`;
+
+      if (projects.length === 0) {
+        listEl.innerHTML = `<div class="rounded-xl border border-dashed border-zinc-800 p-6 text-center text-xs text-zinc-500">No saved projects yet. Tap "Start New Project" to begin.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = projects.map((p) => {
+        const dt = new Date(p.updatedAt || Date.now()).toLocaleDateString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+        const ratio = p.settings?.ratio || '9:16';
+        const mode = p.settings?.mode || 'word-reveal';
+        const safeTitle = (p.title || 'Untitled').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return `
+          <div class="flex items-center justify-between gap-3 rounded-xl bg-zinc-950 border border-zinc-800 p-3">
+            <div class="min-w-0">
+              <div class="font-semibold text-xs sm:text-sm text-zinc-100 truncate">${safeTitle}</div>
+              <div class="text-[11px] text-zinc-400 mt-0.5">${ratio} · ${mode} · ${dt}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button data-open-id="${p.id}" type="button" class="open-proj-btn px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-100 transition">Open</button>
+              <button data-del-id="${p.id}" type="button" class="del-proj-btn p-1.5 rounded-lg bg-zinc-900 hover:bg-red-950/70 text-zinc-400 hover:text-red-300 transition" aria-label="Delete project">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+
+      lucide.createIcons();
+
+      listEl.querySelectorAll('.open-proj-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const all = await listProjectsFromDB();
+          const found = all.find((x) => x.id === btn.dataset.openId);
+          if (found) {
+            await applyProject(found);
+            document.getElementById('hubModal').classList.add('hidden');
+            showToast('Project opened');
+          }
+        });
+      });
+
+      listEl.querySelectorAll('.del-proj-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          await deleteProjectFromDB(btn.dataset.delId);
+          if (state.projectId === btn.dataset.delId) state.projectId = null;
+          renderHubList();
+          showToast('Project deleted');
+        });
+      });
+    }
+
+    function openHub() {
+      renderHubList();
+      document.getElementById('hubModal').classList.remove('hidden');
+    }
+
+    async function clearAllCacheAndStorage() {
+      try {
+        const db = await openDB();
+        await new Promise((resolve) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).clear();
+          tx.oncomplete = resolve;
+          tx.onerror = resolve;
+        });
+      } catch (e) {}
+      try { localStorage.removeItem('sol_onboarded_v1'); } catch (e) {}
+      try {
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map((k) => caches.delete(k)));
+        }
+      } catch (e) {}
+      state.projectId = null;
+      document.getElementById('confirmClearModal').classList.add('hidden');
+      renderHubList();
+      showToast('Cache & local storage cleared');
+    }
+
     // Init
     window.addEventListener('DOMContentLoaded', () => {
       lucide.createIcons();
       bindUI();
+
+      // Auto-save whenever user edits text
+      scriptInput.addEventListener('input', () => scheduleAutoSave());
+
+      // Hub & Onboarding bindings
+      document.getElementById('openHubBtn').addEventListener('click', openHub);
+      document.getElementById('hubCloseBtn').addEventListener('click', () => {
+        document.getElementById('hubModal').classList.add('hidden');
+      });
+      document.getElementById('hubNewProjectBtn').addEventListener('click', async () => {
+        state.projectId = 'proj_' + Date.now();
+        scriptInput.value = '';
+        state.script = '';
+        state.bgImage = null;
+        state.bgImageDataUrl = null;
+        state.overlayImage = null;
+        state.overlayImageDataUrl = null;
+        document.getElementById('removeBgImageBtn').classList.add('hidden');
+        document.getElementById('bgImageControls').classList.add('hidden');
+        document.getElementById('removeOverlayImageBtn').classList.add('hidden');
+        document.getElementById('overlayImageControls').classList.add('hidden');
+        state.currentTimeMs = 0;
+        rebuildTimeline();
+        drawPreview();
+        await saveProjectToDB();
+        document.getElementById('hubModal').classList.add('hidden');
+        showToast('Started new project');
+      });
+      document.getElementById('hubOpenProjectBtn').addEventListener('click', () => {
+        renderHubList();
+        showToast('Select a project below to open');
+      });
+      document.getElementById('hubClearStorageBtn').addEventListener('click', () => {
+        document.getElementById('confirmClearModal').classList.remove('hidden');
+      });
+      document.getElementById('cancelClearBtn').addEventListener('click', () => {
+        document.getElementById('confirmClearModal').classList.add('hidden');
+      });
+      document.getElementById('confirmClearBtn').addEventListener('click', clearAllCacheAndStorage);
+
+      document.getElementById('onboardingDoneBtn').addEventListener('click', () => {
+        try { localStorage.setItem('sol_onboarded_v1', '1'); } catch (e) {}
+        document.getElementById('onboardingModal').classList.add('hidden');
+        openHub();
+      });
+
+      // Check first-run onboarding
+      let onboarded = false;
+      try { onboarded = localStorage.getItem('sol_onboarded_v1') === '1'; } catch (e) {}
+      if (!onboarded) {
+        document.getElementById('onboardingModal').classList.remove('hidden');
+      }
+
       updatePreviewCanvasSize();
       rebuildTimeline();
       drawPreview();
